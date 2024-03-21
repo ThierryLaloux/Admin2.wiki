@@ -22,7 +22,7 @@ touch forward.ephec-ti.be
 ; BIND data file for local loopback interface
 ;
 $TTL 20
-@ IN SOA paulpjoby.com. root.paulpjoby.com. (
+@ IN SOA l2-5.ephec-ti.be. root.l2-5.ephec-ti.be. (
          2  ; Serial
          20 ; Refresh
          20 ; Retry
@@ -76,6 +76,18 @@ $TTL 20
         20  ; Expire
         20 ) ; Negative Cache TTL
 ;
-@ IN NS  ephec-ti.be.
+@ IN NS  l2-5.ephec-ti.be.
 100 IN PTR ephec-ti.be.
+```  
+
+mettre la commande suivant pour lancer le container 
 ```
+sudo docker run --name bind9-dns-server  -it -v /home/zawill/config_dns/forward.ephec-ti.be:/etc/bind/forward.ephec-ti.be -v /home/zawill/config_dns/reverse.ephec-ti.be:/etc/bind/reverse.ephec-ti.be -v /home/zawill/config_dns/named.conf.local:/etc/bind/named.conf.local internetsystemsconsortium/bind9:9.18 bash
+
+```
+faire un docker start pour lancer le container : ``` docker start n°_ id ```  
+pour executer le container  : ``` docker -it n°_id bash ```  
+
+pour avoir son address ``` ip a```
+
+
