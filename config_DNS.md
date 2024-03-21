@@ -7,7 +7,7 @@ Ensuite, nous créons un utilisateur et lui donnons les droits pour pouvoir exé
 ### Création des différents fichiers de configurations dans config_dns:
 
 touch forward.ephec-ti.be  
-touch named.conf.local  
+      named.conf.local  
 touch named.conf.options  
 touch reverse.ephec-ti.be  
 ### Ajout des configurations dans les différents fichiers créés  
