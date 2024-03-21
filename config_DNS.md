@@ -1,5 +1,5 @@
 # CONFIGURATION DU DNS
-Pour commencer, nous exécutons les commandes suivantes :
+Pour commencer, nous exécutons les commandes suivantes :  
 
 Ensuite, nous créons un utilisateur et lui donnons les droits pour pouvoir exécuter les différentes configurations plus tard.
 
@@ -8,8 +8,10 @@ Ensuite, nous créons un utilisateur et lui donnons les droits pour pouvoir exé
 
 touch forward.ephec-ti.be  
       named.conf.local  
-touch named.conf.options  
-touch reverse.ephec-ti.be  
+      named.conf.options  
+      reverse.ephec-ti.be 
+***
+ 
 ### Ajout des configurations dans les différents fichiers créés  
 
 **dans le fichier forward.ephec-ti.be**
