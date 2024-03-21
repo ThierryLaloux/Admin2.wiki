@@ -2,10 +2,10 @@
 ***
 
 ## preparation  
-Pour commencer, nous exécutons les commandes suivantes :  
-apt install bind
-apt install nano
-s'assurer que tu es loger sur docker hub 
+Pour commencer, nous exécutons les commandes suivantes :    
+apt install bind  
+apt install nano  
+s'assurer que tu es loger sur docker hub    
 
 
 Ensuite, nous créons un utilisateur et lui donnons les droits pour pouvoir exécuter les différentes configurations plus tard.
@@ -100,9 +100,8 @@ $TTL 20
 touch  l2-5.zone  
        named.conf  
 ### contenue des fichiers
-### creation d' un dossier nomme dns-config  
-touch  l2-5.zone  
-      ** named.conf **
+
+**l2-5.zone**
 ```
 $TTL 86400
 @   IN  SOA soa.l2-5.ephec-ti.be. admin.l2-5.ephec-ti.be. (
