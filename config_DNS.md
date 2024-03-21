@@ -8,7 +8,7 @@ apt install nano
 s'assurer que tu es loger sur docker hub    
 
 
-Ensuite, nous créons un utilisateur et lui donnons les droits pour pouvoir exécuter les différentes configurations plus tard.
+Ensuite, nous créons un utilisateur et nous lui donnons les droits pour pouvoir exécuter les différentes configurations plus tard. ``` sudo s```
 
 ### Création d'un dossier nommé config_dns  
 juste pour mettre les different fichiers de configurations  
