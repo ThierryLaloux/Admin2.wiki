@@ -32,6 +32,48 @@ $TTL 20
 www IN A 192.168.1.100
 ```
 
-**dans le fichier named.conf.local**  
+**dans le fichier named.conf.local** 
+```
+
+
+options {
+  directory "/var/cache/bind";
+  // version statement for security to avoid hacking known weaknesses
+  // if the real version number is revealed
+  version "not currently available";
+  allow-query { any; };
+  allow-query-cache { none; };
+  recursion no;
+};
+
+zone "l2-5.ephec-ti.be." {
+  type master;
+  file "/etc/bind/forward.ephec-ti.be";
+  allow-transfer {
+    none;
+  };
+};
+
+zone "1.168.192.in-addr-arpa" {
+  type master;
+  file "/etc/bind/reverse.ephec-ti.be";
+};
+
+``` 
 
 **dans le fichier reverse.ephec-ti.be** 
+```
+;
+; BIND reverse data file for local loopback interface
+;
+$TTL 20
+@ IN SOA ephec-ti.be. root. ephec-ti.be (
+         1  ; Serial
+        20  ; Refresh
+        20  ; Retry
+        20  ; Expire
+        20 ) ; Negative Cache TTL
+;
+@ IN NS  ephec-ti.be.
+100 IN PTR ephec-ti.be.
+```
