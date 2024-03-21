@@ -10,4 +10,10 @@ touch forward.ephec-ti.be
       named.conf.local  
       named.conf.options  
       reverse.ephec-ti.be  
-### Ajout des configurations dans les différents fichiers créés
+### Ajout des configurations dans les différents fichiers créés  
+
+*dans le fichier forward.ephec-ti.be  
+
+*dans le fichier named.conf.local   
+
+*dans le fichier reverse.ephec-ti.be  
