@@ -1,5 +1,7 @@
 # CONFIGURATION DU DNS
 Pour commencer, nous exécutons les commandes suivantes :  
+apt install bind
+apt install nano
 
 Ensuite, nous créons un utilisateur et lui donnons les droits pour pouvoir exécuter les différentes configurations plus tard.
 
