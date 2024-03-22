@@ -104,20 +104,19 @@ touch  l2-5.zone
 **l2-5.zone**
 ```
 $TTL 86400
-@   IN  SOA soa.l2-5.ephec-ti.be. admin.l2-5.ephec-ti.be. (
-               2023112001 ; Serial
+@   IN  SOA ns1.ephec-ti.be. admin.ephec-ti.be. (
+               2023112010 ; Serial
                3600       ; Refresh
                1800       ; Retry
                604800     ; Expire
                86400 )    ; Minimum TTL
 
 ; Name Servers
-l2-5.ephec-ti.be.  IN  NS  soa.l2-5.ephec-ti.be.
+l2-5.ephec-ti.be.  IN  NS  ns.l2-5.ephec-ti.be.
 
 ; Machines
-soa             IN  A   192.168.0.2
-resolv          IN  A   192.168.0.1
-dhcp            IN  A   192.168.0.3
+ns              IN  A   54.37.12.148
+www             IN  A   54.37.12.148
 
 ```  
 **named.conf**  
