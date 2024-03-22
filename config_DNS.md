@@ -147,7 +147,30 @@ sudo docker run --name bind9-dns-server  -it -v /home/zawill/config_dns/forward.
 
 ```
 faire un docker start pour lancer le container : ``` docker start n°_ id ```  
-pour executer le container  : ``` docker -it n°_id bash ```  
+### pour executer le container  :    
+ ``` docker -it n°_id bash ``` 
+aller dans etec/bind/named.conf et ajouter ceci 
+
+```
+options {
+  directory "/var/cache/bind";
+  // version statement for security to avoid hacking known weaknesses
+  // if the real version number is revealed
+  version "not currently available";
+  allow-query { any; };
+  allow-query-cache { none; };
+  recursion no;
+};
+
+zone "l2-5.ephec-ti.be." {
+  type master;
+  file "/etc/bind/l2-5.zone";
+  allow-transfer {
+    none;
+  };
+};
+```
+  
 
 pour avoir son address ``` ip a```
 
