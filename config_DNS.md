@@ -3,6 +3,17 @@
 
 
 # Construction d’une image pour votre serveur autoritaire  
+```
+docker run \
+        -d \
+        --name=dns \
+        -p 53:53/udp \
+        -p 53:53/tcp \
+        --mount type=bind,source=/home/zawill/dns-config/named.conf,target=/etc/bind/named.conf \
+        --mount type=bind,source=/home/zawill/dns-config/l2-5.zone,target=/etc/bind/l2-5.zone \
+        internetsystemsconsortium/bind9:9.18
+```  
+
 
 
 # Délégation de la zone  
