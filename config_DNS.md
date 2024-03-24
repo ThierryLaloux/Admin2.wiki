@@ -41,9 +41,29 @@ l2-5    IN    NS    ns.l2-5.ephec-ti.be.
 ns.l2-5 IN    A     54.37.12.148
 ```
 
+puis dans le fichier ```named.conf``` on a ceci comme config 
+```
+options {
+  directory "/var/cache/bind";
+  // version statement for security to avoid hacking known weaknesses
+  // if the real version number is revealed
+  version "not currently available";
+  allow-query { any; };
+  allow-query-cache { none; };
+  recursion no;
 
+};
 
-
+zone "l2-5.ephec-ti.be." {
+  type master;
+  file "/etc/bind/l2-5/l2-5.zone";
+  dnssec-policy default;
+  inline-signing yes;
+  allow-transfer {
+    none;
+  };
+};
+```
 
 
 dans le container créer un dossier dans ```etec/bind```  pour introduit votre fichier de zone moi je l'ai nommé **l2-5**  
