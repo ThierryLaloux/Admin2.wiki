@@ -12,7 +12,25 @@ docker run \
         --mount type=bind,source=/home/zawill/dns-config/named.conf,target=/etc/bind/named.conf \
         --mount type=bind,source=/home/zawill/dns-config/l2-5.zone,target=/etc/bind/l2-5.zone \
         internetsystemsconsortium/bind9:9.18
-```  
+``` 
+une fois le container lancer on s'introduit en exécutant la commande suivante  ``` docker exec -it dns bash ```
+puis une fois dedans on crée notre fichier je l'ai nommé ``` l2-5.zone``` et le contenue 
+``` $TTL 86400
+@   IN  SOA ns.ephec-ti.be. admin.ephec-ti.be. (
+               2023112040 ; Serial
+               3600       ; Refresh
+               1800       ; Retry
+               604800     ; Expire
+               86400 )    ; Minimum TTL
+
+; Name Servers
+l2-5.ephec-ti.be.  IN  NS  ns.l2-5.ephec-ti.be.
+
+; Machines
+ns              IN  A   54.37.12.148
+www             IN  A   54.37.12.148
+mail            IN  A   192.173.12.1
+```
 
 
 
