@@ -66,7 +66,7 @@ zone "l2-5.ephec-ti.be." {
 ```
 
 
-dans le container créer un dossier dans ```etec/bind```  pour introduit votre fichier de zone moi je l'ai nommé **l2-5**  
+dans le container créer un dossier dans ```etec/bind```  pour introduit votre fichier de zone moi je l'ai nommé **l2-5** et **lui donné tous les droits**  
 
 ![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/01661e89-52d2-4ff0-9fc2-6167c53d136e)
 
