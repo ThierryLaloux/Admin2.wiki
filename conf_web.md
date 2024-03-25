@@ -13,7 +13,7 @@
   - *Commentaire : Assurez-vous d'avoir téléchargé l'image Nginx (et d'^tre connecter à docker hub)à l'aide de `docker pull nginx` avant de lancer le container.*
 
 - **Vérification de l'accès au site web :**  
-  - Vérifiez l'accès en utilisant le FQDN www.lx-y.ephec-ti.be dans votre navigateur.
+  - Vérifiez l'accès en utilisant le FQDN www.l2-5.ephec-ti.be dans votre navigateur.
 
 - **Personnalisation de la configuration Nginx avec Dockerfile :**  
   - Création d'un Dockerfile personnalisé pour configurer Nginx.
