@@ -9,3 +9,7 @@ wget "${DMS_GITHUB_URL}/mailserver.env"
    SSL_TYPE = letsencrypt
 ```
 ![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/be66963d-0d71-4dda-bbc0-de86893d1a2f)
+
+## certificats TLS  
+nous avons utiliser les certificats générer pour le www.   
+Nous avons effectuer un docker compose up pour démarrer le server mail
