@@ -8,7 +8,7 @@ Dans le cadre de notre cours d'administration système, nous avons appris à dep
 
 Nous avons identifié sur le schéma ci dessous les éléments essentiels au fonctionnement de notre système.
 
-/////image
+![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/df5a7e81-fad1-4714-83b2-b4bc471c7393)
 
 ## 2.Vulnérabilité et ménaces
 les principales vulnérabilités que nous avons identifiées et regroupées en trois grand groupes (confidentialité, intégrité, vulnérabilité) sont: 
@@ -52,7 +52,8 @@ nous avons sélectionné et mis en œuvre des contre-mesures appropriées. Cela 
 | 13  | Intrusion physique sur le site      | Faible      | Fort                      | Moyen                | Mise en place de mesures physiques de sécurité telles que les alarmes et les contrôles d'accès |
 
 ## 4.Contres mesures 
--ces contre mesures sont des proposition de chatgpt-
+*ces contre mesures sont des proposition de chatgpt*
+
 Afin de contrer les risques identifiés, nous avons pris les mesures suivantes :
 
 ### contrer les ménaces sur la confidentialité :
