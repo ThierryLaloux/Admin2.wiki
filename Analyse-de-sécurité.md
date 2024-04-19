@@ -1,4 +1,5 @@
 # Analyse de Sécurités 
+
 ## Introduction
 
 Dans le cadre de notre cours d'administration système, nous avons appris à deployer des services et les sécuriser. Notre architecture comprend un serveur web, une base de données, un serveur mail, un serveur DNS et un réseau Docker. Ce rapport vise à présenter les différentes étapes de cette analyse, en mettant en lumière les spécificités de notre environnement.
@@ -50,8 +51,39 @@ nous avons sélectionné et mis en œuvre des contre-mesures appropriées. Cela 
 | 12  | Faille du système d'exploitation    | Faible      | Fort                      | Moyen                | Application des correctifs de sécurité et configuration sécurisée du système |
 | 13  | Intrusion physique sur le site      | Faible      | Fort                      | Moyen                | Mise en place de mesures physiques de sécurité telles que les alarmes et les contrôles d'accès |
 
-## 4.Contres mesures
+## 4.Contres mesures 
+-ces contre mesures sont des proposition de chatgpt-
+Afin de contrer les risques identifiés, nous avons pris les mesures suivantes :
+
+### contrer les ménaces sur la confidentialité :
+
+Bruteforce: Renforcement des politiques de mots de passe avec des exigences de complexité et des verrouillages automatiques après un certain nombre de tentatives infructueuses.
+Erreur de configuration: Révision régulière des configurations pour s'assurer qu'elles sont conformes aux normes de sécurité et aux meilleures pratiques.
+Attaques de reconnaissance: Surveillance du trafic réseau et mise en place de firewalls pour détecter et bloquer les activités de reconnaissance suspectes.
+### contrer les ménaces sur l'intégrité :
+
+Modification de fichiers critiques: Mise en place de contrôles d'intégrité des fichiers pour détecter toute altération non autorisée.
+Attaque de DNS spoofing et Cache poisoning: Utilisation de solutions de DNSSEC pour garantir l'authenticité et l'intégrité des enregistrements DNS.
+### contrer les ménaces sur la disponibilité :
+
+Attaque par déni de services (DDoS): Déploiement de solutions de détection et de mitigation des attaques DDoS pour minimiser l'impact des tentatives de saturation.
+Faille du système d'exploitation: Application régulière de correctifs de sécurité et de mises à jour pour combler les vulnérabilités connues.
+Intrusion physique sur le site: Renforcement des mesures de sécurité physique telles que des systèmes de surveillance et de contrôle d'accès pour limiter les risques d'intrusion.
 
 ## 5.Gestion des risques résiduels et procédures de détection/réaction/récupération
 
+Bien que nous ayons pris des mesures pour atténuer les risques, il est essentiel de reconnaître l'existence de risques résiduels. Pour anticiper ces derniers, nous avons développé des procédures complètes de détection, de réaction et de récupération en cas d'incident. Ces procédures comprennent :
+
+### Détection proactive: Mise en place de systèmes de surveillance continue pour détecter les activités anormales ou les tentatives d'intrusion.
+
+### Réaction immédiate: Activation de plans d'intervention prédéfinis pour répondre rapidement aux incidents et limiter leur propagation.
+
+### Récupération efficace: Utilisation de stratégies de sauvegarde régulières et de plans de reprise d'activité pour restaurer les services affectés et garantir la continuité des opérations.
+
 # 6.Amélioration continue
+
+Nous nous engageons dans un processus d'évaluation continue de nos contre-mesures de sécurité. Cela inclut la surveillance de l'efficacité des mesures mises en œuvre, la correction des éventuelles lacunes et la mise à jour des procédures en fonction de l'évolution des menaces et des technologies.
+
+# Conclusion
+
+Cette analyse approfondie des risques et des contre-mesures associées représente une étape cruciale dans la gestion de la sécurité de notre infrastructure informatique. En identifiant avec précision les menaces potentielles et en mettant en œuvre des mesures adaptées, nous renforçons la résilience de notre système face aux cybermenaces. 
