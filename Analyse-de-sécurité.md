@@ -30,7 +30,7 @@ Attaque par déni de services (DDoS): Saturation délibérée des ressources d'u
 Faille du système d'exploitation du service: Vulnérabilité du système d'exploitation utilisé par le service, pouvant être exploitée pour compromettre sa disponibilité.
 Intrusion physique sur le site où sont hébergés les services: Accès physique non autorisé aux locaux où les serveurs sont hébergés, pouvant entraîner des interruptions de service ou des compromissions de données.
 
-## 4.Contres mesures
+### analyse des vulnérabilités
 
 nous avons sélectionné et mis en œuvre des contre-mesures appropriées. Cela comprend l'utilisation de TLS pour sécuriser nos communicationssur tous les services. La mise en place de mesures de sécurité supplémentaires telles que les filtres anti-spam pour nos services mail, ainsi que l'application de bonnes pratiques de sécurité dans la configuration de nos serveurs.
 
@@ -50,6 +50,7 @@ nous avons sélectionné et mis en œuvre des contre-mesures appropriées. Cela 
 | 12  | Faille du système d'exploitation    | Faible      | Fort                      | Moyen                | Application des correctifs de sécurité et configuration sécurisée du système |
 | 13  | Intrusion physique sur le site      | Faible      | Fort                      | Moyen                | Mise en place de mesures physiques de sécurité telles que les alarmes et les contrôles d'accès |
 
+## 4.Contres mesures
 
 ## 5.Gestion des risques résiduels et procédures de détection/réaction/récupération
 
