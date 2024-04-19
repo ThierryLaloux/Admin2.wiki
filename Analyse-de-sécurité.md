@@ -58,16 +58,18 @@ Afin de contrer les risques identifiés, nous avons pris les mesures suivantes :
 
 ### contrer les ménaces sur la confidentialité :
 
-Bruteforce: Renforcement des politiques de mots de passe avec des exigences de complexité et des verrouillages automatiques après un certain nombre de tentatives infructueuses.
-Erreur de configuration: Révision régulière des configurations pour s'assurer qu'elles sont conformes aux normes de sécurité et aux meilleures pratiques.
+Bruteforce: Renforcement des politiques de mots de passe avec des exigences de complexité et des verrouillages automatiques après un certain nombre de tentatives infructueuses. en s'aidant de plateforme spécialisée de gestion de mot de passe.
+Erreur de configuration: Révision régulière des configurations pour s'assurer qu'elles sont conformes aux normes de sécurité et aux meilleures pratiques. utiliser des commandes de checking des configuration, pour verifier nos fichiers de configurations.
 Attaques de reconnaissance: Surveillance du trafic réseau et mise en place de firewalls pour détecter et bloquer les activités de reconnaissance suspectes.
+
 ### contrer les ménaces sur l'intégrité :
 
-Modification de fichiers critiques: Mise en place de contrôles d'intégrité des fichiers pour détecter toute altération non autorisée.
+Modification de fichiers critiques: Mise en place de contrôles d'intégrité des fichiers pour détecter toute altération non autorisée. en utilisant des scripts qui par exple compare les hash des fichiers de configuration après des période regulières.
 Attaque de DNS spoofing et Cache poisoning: Utilisation de solutions de DNSSEC pour garantir l'authenticité et l'intégrité des enregistrements DNS.
+
 ### contrer les ménaces sur la disponibilité :
 
-Attaque par déni de services (DDoS): Déploiement de solutions de détection et de mitigation des attaques DDoS pour minimiser l'impact des tentatives de saturation.
+Attaque par déni de services (DDoS): Déploiement de solutions de détection et de mitigation des attaques DDoS pour minimiser l'impact des tentatives de saturation. comme les reverse proxy.
 Faille du système d'exploitation: Application régulière de correctifs de sécurité et de mises à jour pour combler les vulnérabilités connues.
 Intrusion physique sur le site: Renforcement des mesures de sécurité physique telles que des systèmes de surveillance et de contrôle d'accès pour limiter les risques d'intrusion.
 
@@ -76,7 +78,7 @@ Intrusion physique sur le site: Renforcement des mesures de sécurité physique 
 Bien que nous ayons pris des mesures pour atténuer les risques, il est essentiel de reconnaître l'existence de risques résiduels. Pour anticiper ces derniers, nous avons développé des procédures complètes de détection, de réaction et de récupération en cas d'incident. Ces procédures comprennent :
 
 ### Détection proactive: 
-Mise en place de systèmes de surveillance continue pour détecter les activités anormales ou les tentatives d'intrusion.
+Mise en place de systèmes de surveillance continue pour détecter les activités anormales ou les tentatives d'intrusion. Mise en place d'une surveillance en temps réel avec Nmap et wireshark combiné.
 
 ### Réaction immédiate: 
 Activation de plans d'intervention prédéfinis pour répondre rapidement aux incidents et limiter leur propagation.
@@ -91,3 +93,10 @@ Nous nous engageons dans un processus d'évaluation continue de nos contre-mesur
 # Conclusion
 
 Cette analyse approfondie des risques et des contre-mesures associées représente une étape cruciale dans la gestion de la sécurité de notre infrastructure informatique. En identifiant avec précision les menaces potentielles et en mettant en œuvre des mesures adaptées, nous renforçons la résilience de notre système face aux cybermenaces. 
+
+# Bibliographie && sources
+
+chatgpt
+copilot
+System Administration Ethics
+Ten Commandments for Security and Compliance in a Modern Cyber World Igor Ljubuncic, Tom Litterer 2019
