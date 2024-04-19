@@ -96,7 +96,7 @@ Cette analyse approfondie des risques et des contre-mesures associées représen
 
 # Bibliographie && sources
 
-chatgpt
-copilot
-System Administration Ethics
+### chatgpt
+### copilot
+### System Administration Ethics
 Ten Commandments for Security and Compliance in a Modern Cyber World Igor Ljubuncic, Tom Litterer 2019
