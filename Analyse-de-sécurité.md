@@ -1,0 +1,56 @@
+# Analyse de Sécurités 
+## Introduction
+
+Dans le cadre de notre cours d'administration système, nous avons appris à deployer des services et les sécuriser. Notre architecture comprend un serveur web, une base de données, un serveur mail, un serveur DNS et un réseau Docker. Ce rapport vise à présenter les différentes étapes de cette analyse, en mettant en lumière les spécificités de notre environnement.
+
+## 1.identification des bien à protéger
+
+Nous avons identifié sur le schéma ci dessous les éléments essentiels au fonctionnement de notre système.
+
+/////image
+
+## 2.Vulnérabilité et ménaces
+les principales vulnérabilités que nous avons identifiées et regroupées en trois grand groupes (confidentialité, intégrité, vulnérabilité) sont: 
+
+### Ménaces sur la confidentialité
+
+Bruteforce: Tentatives répétées et automatiques de deviner un mot de passe en essayant différentes combinaisons.
+Erreur de configuration: Configuration incorrecte des paramètres de sécurité, ce qui peut entraîner une exposition involontaire de données sensibles.
+Attaques de reconnaissance pour récupérer la topologie du réseau de l'infrastructure: Tentatives visant à identifier les systèmes, les services et les utilisateurs présents sur le réseau afin de planifier des attaques ultérieures.
+
+### Ménaces sur l'intégrité
+
+Modification de fichiers critiques: Altération non autorisée des fichiers système ou de données sensibles, compromettant ainsi leur intégrité.
+Attaque de DNS spoofing: Falsification de la résolution DNS pour rediriger les utilisateurs vers des serveurs malveillants, compromettant l'intégrité des données échangées.
+Attaque par cache poisoning: Modification du contenu du cache DNS pour diriger les utilisateurs vers des ressources malveillantes, menaçant ainsi l'intégrité des données.
+
+### Ménaces sur la disponibilité
+
+Attaque par déni de services (DDoS): Saturation délibérée des ressources d'un système, rendant les services inaccessibles aux utilisateurs légitimes.
+Faille du système d'exploitation du service: Vulnérabilité du système d'exploitation utilisé par le service, pouvant être exploitée pour compromettre sa disponibilité.
+Intrusion physique sur le site où sont hébergés les services: Accès physique non autorisé aux locaux où les serveurs sont hébergés, pouvant entraîner des interruptions de service ou des compromissions de données.
+
+## 4.Contres mesures
+
+nous avons sélectionné et mis en œuvre des contre-mesures appropriées. Cela comprend l'utilisation de TLS pour sécuriser nos communicationssur tous les services. La mise en place de mesures de sécurité supplémentaires telles que les filtres anti-spam pour nos services mail, ainsi que l'application de bonnes pratiques de sécurité dans la configuration de nos serveurs.
+
+| #   | Menace                              | Probabilité | Impact                    | Estimation du Risque | Contre-mesure                                    |
+|-----|-------------------------------------|-------------|---------------------------|----------------------|--------------------------------------------------|
+| 1   | Perte de données (panne disque)    | Moyenne     | Fort                      | Élevé                | Backup hors site                                 |
+| 2   | Injections SQL                     | Moyen       | Faible (pas d'info critique)| Moyen               | Sécurisation des champs d'input                  |
+| 3   | Accès non autorisé depuis le réseau| Moyenne     | Fort                      | Élevé                | Sécurisation des accès administrateur et ségrégation en VLANs |
+| 4   | Intrusion physique                 | Moyenne     | Fort                      | Élevé                | Accès protégé au local                          |
+| 5   | Déni de service (interne)          | Faible      | Faible (service non essentiel)| Faible            | Système de détection de DoS                     |
+| 6   | Bruteforce                          | Moyenne     | Moyen                     | Moyen                | Renforcement de l'authentification et des politiques de mots de passe |
+| 7   | Erreur de configuration             | Moyenne     | Moyen                     | Moyen                | Mise en place de processus de gestion des configurations sécurisées |
+| 8   | Attaques de reconnaissance          | Moyenne     | Moyen                     | Moyen                | Surveillance du réseau et utilisation de pare-feu et de systèmes de détection d'intrusion |
+| 9   | Modification de fichiers critiques  | Faible      | Fort                      | Moyen                | Surveillance des modifications de fichiers et utilisation de contrôles d'accès |
+| 10  | Attaque de DNS spoofing             | Faible      | Fort                      | Moyen                | Configuration sécurisée du serveur DNS et surveillance du trafic DNS |
+| 11  | Attaque par cache poisoning         | Faible      | Moyen                     | Faible               | Mise à jour régulière des serveurs DNS et surveillance du trafic DNS |
+| 12  | Faille du système d'exploitation    | Faible      | Fort                      | Moyen                | Application des correctifs de sécurité et configuration sécurisée du système |
+| 13  | Intrusion physique sur le site      | Faible      | Fort                      | Moyen                | Mise en place de mesures physiques de sécurité telles que les alarmes et les contrôles d'accès |
+
+
+## 5.Gestion des risques résiduels et procédures de détection/réaction/récupération
+
+# 6.Amélioration continue
