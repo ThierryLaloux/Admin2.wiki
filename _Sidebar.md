@@ -18,7 +18,7 @@ Bruteforce: Tentatives répétées et automatiques de deviner un mot de passe en
 Erreur de configuration: Configuration incorrecte des paramètres de sécurité, ce qui peut entraîner une exposition involontaire de données sensibles.
 Attaques de reconnaissance pour récupérer la topologie du réseau de l'infrastructure: Tentatives visant à identifier les systèmes, les services et les utilisateurs présents sur le réseau afin de planifier des attaques ultérieures.
 
-###Ménaces sur l'intégrité
+### Ménaces sur l'intégrité
 
 Modification de fichiers critiques: Altération non autorisée des fichiers système ou de données sensibles, compromettant ainsi leur intégrité.
 Attaque de DNS spoofing: Falsification de la résolution DNS pour rediriger les utilisateurs vers des serveurs malveillants, compromettant l'intégrité des données échangées.
