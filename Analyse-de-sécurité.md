@@ -75,11 +75,14 @@ Intrusion physique sur le site: Renforcement des mesures de sécurité physique 
 
 Bien que nous ayons pris des mesures pour atténuer les risques, il est essentiel de reconnaître l'existence de risques résiduels. Pour anticiper ces derniers, nous avons développé des procédures complètes de détection, de réaction et de récupération en cas d'incident. Ces procédures comprennent :
 
-### Détection proactive: Mise en place de systèmes de surveillance continue pour détecter les activités anormales ou les tentatives d'intrusion.
+### Détection proactive: 
+Mise en place de systèmes de surveillance continue pour détecter les activités anormales ou les tentatives d'intrusion.
 
-### Réaction immédiate: Activation de plans d'intervention prédéfinis pour répondre rapidement aux incidents et limiter leur propagation.
+### Réaction immédiate: 
+Activation de plans d'intervention prédéfinis pour répondre rapidement aux incidents et limiter leur propagation.
 
-### Récupération efficace: Utilisation de stratégies de sauvegarde régulières et de plans de reprise d'activité pour restaurer les services affectés et garantir la continuité des opérations.
+### Récupération efficace: 
+Utilisation de stratégies de sauvegarde régulières et de plans de reprise d'activité pour restaurer les services affectés et garantir la continuité des opérations.
 
 # 6.Amélioration continue
 
