@@ -12,6 +12,7 @@ Nous avons identifié sur le schéma ci dessous les éléments essentiels au fon
 - serveur web ngnix (WWW et Blog)
 - Base de données Mariadb
 - Serveur PHP
+- Serveur Mail
 - switch
 - routeur
 
