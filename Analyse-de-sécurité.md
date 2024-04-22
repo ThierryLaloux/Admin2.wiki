@@ -6,7 +6,14 @@ Dans le cadre de notre cours d'administration système, nous avons appris à dep
 
 ## 1.identification des bien à protéger
 
-Nous avons identifié sur le schéma ci dessous les éléments essentiels au fonctionnement de notre système.
+Nous avons identifié sur le schéma ci dessous les éléments essentiels au fonctionnement de notre système:
+- Internet
+- Client (pc connecté à internet)
+- serveur web ngnix (WWW et Blog)
+- Base de données Mariadb
+- Serveur PHP
+- switch
+- routeur
 
 ![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/df5a7e81-fad1-4714-83b2-b4bc471c7393)
 
