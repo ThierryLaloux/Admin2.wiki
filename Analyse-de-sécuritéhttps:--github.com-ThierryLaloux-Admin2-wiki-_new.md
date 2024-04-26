@@ -36,25 +36,72 @@ Le schéma ci-dessous est une représentation logique de notre système:
 ![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/df5a7e81-fad1-4714-83b2-b4bc471c7393)
 
 ## 2.Vulnérabilité et ménaces
-les principales vulnérabilités que nous avons identifiées et regroupées en trois grand groupes (confidentialité, intégrité, vulnérabilité) sont: 
 
-### Ménaces sur la confidentialité
+### Serveur DNS
 
-Bruteforce: Tentatives répétées et automatiques de deviner un mot de passe en essayant différentes combinaisons.
-Erreur de configuration: Configuration incorrecte des paramètres de sécurité, ce qui peut entraîner une exposition involontaire de données sensibles.
-Attaques de reconnaissance pour récupérer la topologie du réseau de l'infrastructure: Tentatives visant à identifier les systèmes, les services et les utilisateurs présents sur le réseau afin de planifier des attaques ultérieures.
+#### Usurpation d'identité DNS (ID Spoofing)
+L'usurpation d'identité DNS est une méthode utilisée par les pirates pour falsifier les réponses DNS. Cela permet de diriger le trafic légitime vers des sites malveillants. Cette attaque tire parti des faiblesses dans la façon dont les serveurs DNS traitent les identifiants de requête.
 
-### Ménaces sur l'intégrité
+##### Possibles causes de la vulnérabilité:
+- Prédictibilité des IDs DNS (Les identifiants de requête DNS peuvent être devinés facilement.)
+- Absence de vérification d'authenticité (Il n'y a pas de moyen fiable de vérifier si une réponse DNS est authentique ou falsifiée.)
+- Manque de sécurité sur le réseau (Le réseau n'est pas suffisamment protégé contre les attaques qui compromettent les échanges DNS.)
 
-Modification de fichiers critiques: Altération non autorisée des fichiers système ou de données sensibles, compromettant ainsi leur intégrité.
-Attaque de DNS spoofing: Falsification de la résolution DNS pour rediriger les utilisateurs vers des serveurs malveillants, compromettant l'intégrité des données échangées.
-Attaque par cache poisoning: Modification du contenu du cache DNS pour diriger les utilisateurs vers des ressources malveillantes, menaçant ainsi l'intégrité des données.
+#### Corruption de cache DNS (Cache Poisoning)
+La corruption de cache DNS est une attaque où les données dans le cache d'un serveur DNS sont altérées pour rediriger le trafic légitime vers des sites malveillants.
 
-### Ménaces sur la disponibilité
+##### Possibles causes de la vulnérabilité:
+- Absence de validation des réponses DNS (Le serveur DNS ne vérifie pas si les réponses qu'il reçoit sont authentiques.)
+- Mauvaise définition d’autorisation (Des autorisations incorrectes peuvent permettre à des attaquants de modifier le cache DNS.)
 
-Attaque par déni de services (DDoS): Saturation délibérée des ressources d'un système, rendant les services inaccessibles aux utilisateurs légitimes.
-Faille du système d'exploitation du service: Vulnérabilité du système d'exploitation utilisé par le service, pouvant être exploitée pour compromettre sa disponibilité.
-Intrusion physique sur le site où sont hébergés les services: Accès physique non autorisé aux locaux où les serveurs sont hébergés, pouvant entraîner des interruptions de service ou des compromissions de données.
+#### Attaques par déni de service (DOS)
+Les attaques par déni de service peuvent perturber le fonctionnement normal des serveurs DNS en les submergeant de demandes illégitimes.
+
+##### Possibles vulnérabilités:
+- Faiblesse dans le traitement des requêtes DNS (Les serveurs DNS peuvent ne pas être suffisamment robustes pour gérer un grand nombre de requêtes.)
+- Vulnérabilités d'amplification DNS (Les attaquants peuvent exploiter des vulnérabilités dans les protocoles DNS pour amplifier leurs attaques.)
+- Faille d'intégrité des hôtes serveurs (Des failles dans la sécurité des hôtes serveurs peuvent rendre le serveur DNS vulnérable aux attaques.)
+
+#### Risques en cas de dysfonctionnement du serveur:
+En cas de panne du serveur (VPS) ou du fournisseur (OVH), les données des serveurs DNS peuvent être perdues, ce qui entraîne une indisponibilité du service.
+
+##### Possibles vulnérabilités:
+- Indisponibilité des services DNS (Les utilisateurs ne peuvent pas accéder aux services Internet.)
+- Perte des données web (Les configurations DNS et les données des domaines peuvent être irrémédiablement endommagées.)
+
+### Serveur Web
+
+#### Attaques par déni de service (DOS)
+Les attaques par déni de service peuvent également cibler les serveurs Web, les rendant indisponibles pour les utilisateurs légitimes.
+
+##### Possibles vulnérabilités:
+- Vulnérabilités de traitement des requêtes HTTP (Les serveurs Web peuvent être submergés de requêtes HTTP invalides.)
+- Attaques de type Slowloris ou Slow POST (Les attaques qui ralentissent délibérément la réponse du serveur Web.)
+- Mauvais contrôle d'accès (Des failles dans les mécanismes de contrôle d'accès permettent aux attaquants d'accéder à des ressources sensibles.)
+
+#### Failles cryptographiques
+Les failles cryptographiques sur les serveurs Web peuvent compromettre la confidentialité des données échangées avec les clients.
+
+##### Possibles vulnérabilités:
+- Utilisation de protocoles obsolètes ou vulnérables (Les protocoles de chiffrement obsolètes peuvent être vulnérables aux attaques.)
+- Faiblesse dans les paramètres de chiffrement (Des configurations de chiffrement faibles peuvent être facilement compromises.)
+- Absence de chiffrement de bout en bout (Les données échangées entre le serveur et le client ne sont pas suffisamment protégées.)
+
+#### Attaques par injection
+Les attaques par injection, comme les injections SQL, exploitent les failles dans les applications Web pour compromettre la sécurité des serveurs.
+
+##### Possibles vulnérabilités:
+- Permissions excessives sur la base de données (Les utilisateurs ont plus de privilèges qu'ils n'en ont besoin.)
+- Manque de sécurité au niveau du serveur de base de données (La base de données n'est pas suffisamment protégée contre les accès non autorisés.)
+- Manque de validation des entrées utilisateur (Les entrées utilisateur ne sont pas correctement vérifiées avant d'être traitées.)
+- Utilisation de requêtes SQL non paramétrées (Les requêtes SQL sont construites dynamiquement sans utiliser de paramètres sécurisés.)
+
+#### Attaques de type XSS
+Les attaques XSS exploitent les failles dans les applications Web pour injecter et exécuter du code malveillant dans le navigateur des utilisateurs.
+
+##### Possibles vulnérabilités:
+- Manque de validation des entrées utilisateur (Les entrées utilisateur ne sont pas suffisamment filtrées pour éliminer le code malveillant.)
+- Absence de stratégies de sécurité au niveau du navigateur (Les navigateurs ne sont pas configurés pour détecter et bloquer les attaques XSS.)
 
 ### analyse des vulnérabilités
 
