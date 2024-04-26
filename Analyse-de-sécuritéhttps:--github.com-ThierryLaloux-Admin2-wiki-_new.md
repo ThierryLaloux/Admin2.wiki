@@ -1,3 +1,9 @@
+# Membres du groupe
+| NOMS  |MATRICULE                            |
+|-----|-------------------------------------|
+| NOEL JUNIOR YANDO FOTSO  | HE202321    |
+| NOEL JUNIOR YANDO FOTSO  | HE202321    |
+
 # Analyse de Sécurités 
 
 ## Introduction
@@ -5,9 +11,6 @@
 Dans le cadre de notre cours d'administration système, nous avons appris à déployer des services et les sécuriser. Notre architecture comprend un serveur web, une base de données, un serveur mail, un serveur DNS et un réseau Docker. Ce rapport vise à présenter les différentes étapes de cette analyse, en mettant en lumière les spécificités de notre environnement.
 
 ## identification des bien à protéger   
-
-Nous avons identifié sur le schéma ci dessous les éléments essentiels au fonctionnement de notre système:
-
 
 ### Serveur VPS :
 Le serveur VPS constitue l'infrastructure principale hébergeant tous les conteneurs Docker. Il est impératif de garantir sa sécurité contre tout accès non autorisé.
@@ -25,6 +28,8 @@ Les données stockées dans la base de données ainsi que les e-mails et les inf
 
 ### Réseaux Docker :
 Les réseaux Docker, comme ceux séparant Nginx, PHP et la base de données, doivent être sécurisés pour limiter l'accès non autorisé entre les conteneurs. Il en advient de positionner la base de donner dans une zone réseau non-accessible par le public, certains serveurs devront pour leur cas être positionner dans une DMZ (Zone démilitarisé).
+
+Le schéma ci-dessous est une représentation logique de notre système:
 
 
 ![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/df5a7e81-fad1-4714-83b2-b4bc471c7393)
