@@ -102,18 +102,18 @@ Ici nous allons présentés les vulnérabilités est les menaces de chaque bien
 
 | Menace               | Probabilité | Impact | Estimation du Risque | Contre-mesure |
 |----------------------|-------------|--------|-----------------------|---------------|
-| ID Spoofing (5.2.1)  | Faible      | Fort   | Moyen                 | DNSSEC        |
-| Corruption de Cache DNS (5.2.1) | Faible | Fort | Moyen                 | DNSSEC        |
-| DOS (Denial Of Service) (5.2.2) | Moyenne | Fort | Elevé               | Serveur de backup |
+| ID Spoofing   | Faible      | Fort   | Moyen                 | DNSSEC        |
+| Corruption de Cache DNS  | Faible | Fort | Moyen                 | DNSSEC        |
+| DOS (Denial Of Service)  | Moyenne | Fort | Elevé               | Serveur de backup |
 | Intégrité des hôtes | Faible      | Fort   | Moyen                 | Serveur de backup, Sauvegarde des configurations |
 
 ### Serveur Web
 
 | Menace               | Probabilité | Impact | Estimation du Risque | Contre-mesure |
 |----------------------|-------------|--------|-----------------------|---------------|
-| DOS (Denial Of Service) (5.2.2) | Moyenne | Fort | Elevé               | Serveur de backup |
-| Mauvais Contrôle d'Accès (6.2) | Moyenne | Fort | Elevé                | Filtrage d'accès et isolation des services |
-| Faille Cryptographique (6.2) | Haute     | Moyen  | Elevé               | Mise à jour et sécurisation HTTPS |
+| DOS (Denial Of Service)  | Moyenne | Fort | Elevé               | Serveur de backup |
+| Mauvais Contrôle d'Accès  | Moyenne | Fort | Elevé                | Filtrage d'accès et isolation des services |
+| Faille Cryptographique ( | Haute     | Moyen  | Elevé               | Mise à jour et sécurisation HTTPS |
 | Attaque par Injection | Faible     | Fort   | Moyen                 | Sécurisation des champs inputs et requêtes paramétrées |
 | Scripting Inter Site (XSS) | Faible | Moyen | Moyen                 | Mise à jour, surveillance et pare-feu adéquat |
 | Intégrité des hôtes | Faible     | Fort   | Moyen                 | Serveur de backup, Sauvegarde des configurations |
@@ -124,9 +124,9 @@ Ici nous allons présentés les vulnérabilités est les menaces de chaque bien
 
 | Menace               | Probabilité | Impact | Estimation du Risque | Contre-mesure |
 |----------------------|-------------|--------|-----------------------|---------------|
-| DOS (Denial Of Service) (5.2.2) | Moyenne | Fort | Elevé               | Serveur de backup |
-| Mauvais Contrôle d'Accès (6.2) | Moyenne | Fort | Elevé                | Filtrage d'accès |
-| Faille Cryptographique (6.2) | Haute    | Moyen  | Elevé                | Mise à jour et encryption TLS |
+| DOS (Denial Of Service)  | Moyenne | Fort | Elevé               | Serveur de backup |
+| Mauvais Contrôle d'Accès  | Moyenne | Fort | Elevé                | Filtrage d'accès |
+| Faille Cryptographique  | Haute    | Moyen  | Elevé                | Mise à jour et encryption TLS |
 | Faille de Confidentialité | Moyenne | Moyen | Moyen                   | Encryption TLS et filtrage d'accès |
 | Intégrité des Données | Haute    | Fort   | Elevé                   | Encryption TLS |
 | Intégrité des Services Mails | Moyenne | Fort | Elevé                   | Pare-feu, DMZ, gestion d'accès et validation des configurations |
