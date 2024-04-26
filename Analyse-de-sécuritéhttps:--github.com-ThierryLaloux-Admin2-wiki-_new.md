@@ -158,10 +158,6 @@ Activation de plans d'intervention prédéfinis pour répondre rapidement aux in
 ### Récupération efficace: 
 Utilisation de stratégies de sauvegarde régulières et de plans de reprise d'activité pour restaurer les services affectés et garantir la continuité des opérations.
 
-# 6.Amélioration continue
-
-Nous nous engageons dans un processus d'évaluation continue de nos contre-mesures de sécurité. Cela inclut la surveillance de l'efficacité des mesures mises en œuvre, la correction des éventuelles lacunes et la mise à jour des procédures en fonction de l'évolution des menaces et des technologies.
-
 # Conclusion
 
 Cette analyse approfondie des risques et des contre-mesures associées représente une étape cruciale dans la gestion de la sécurité de notre infrastructure informatique. En identifiant avec précision les menaces potentielles et en mettant en œuvre des mesures adaptées, nous renforçons la résilience de notre système face aux cybermenaces. 
