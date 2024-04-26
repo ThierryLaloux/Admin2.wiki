@@ -237,6 +237,13 @@ Une fois que la menace est contenue et que les systèmes sont sécurisés, des p
 
 La gestion efficace des risques résiduels et la mise en place de procédures de détection, de réaction et de récupération sont essentielles pour assurer la résilience des systèmes informatiques face aux menaces de sécurité.
 
+## 6. Amélioration de l'infrastructure
+
+### Serveurs de Backup
+Les serveurs de backup sont des dispositifs utilisés pour maintenir la disponibilité des services en cas de panne ou d'attaque sur le serveur principal. Ils stockent également des sauvegardes des données pour garantir leur intégrité.
+
+## Laod balancing
+pouurais être utlile si l'un des serveur tombe.
 
 # Conclusion
 
