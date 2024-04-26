@@ -11,7 +11,7 @@
 
 Dans le cadre de notre cours d'administration système, nous avons appris à déployer des services et les sécuriser. Notre architecture comprend un serveur web, une base de données, un serveur mail, un serveur DNS et un réseau Docker. Ce rapport vise à présenter les différentes étapes de cette analyse, en mettant en lumière les spécificités de notre environnement.
 
-## I.Identification des bien à protéger   
+## I- Identification des bien à protéger   
 
 ### Serveur VPS :
 Vu que le serveur VPS va hébergé tous les logiciels et les données nécessaires au fonctionnement de notre infrastructure. Il est impératif de garantir sa sécurité contre tout accès non autorisé.   
@@ -23,7 +23,8 @@ Vu que le serveur VPS va hébergé tous les logiciels et les données nécessair
 * Serveur de messagerie : Gérant les e-mails pour le domaine.
 * Base de données (Marida DB) : Stockant des données sensibles.
 * Serveur PHP : Exécutant des applications web dynamiques.
-* VPS (OVH): qui héberge tous les biens de notre infrastructure  
+* VPS (OVH): qui héberge tous les biens de notre infrastructure   
+ 
 ### Données :
 Les données stockées dans la base de données ainsi que les e-mails et les informations de configuration du serveur de messagerie sont des biens critiques à protéger.
 
@@ -35,7 +36,7 @@ Le schéma ci-dessous est une représentation logique de notre système:
 
 ![schéma infrastructure Domain l2-5  ](https://cdn.discordapp.com/attachments/1194961095727796255/1233422859775508621/20240426_162044.jpg?ex=662d0a0d&is=662bb88d&hm=83a6607e52ca13f90c80dce5144327bd2752cc159aa226def11c465791cf98fe&)
 
-## 2.Vulnérabilité et ménaces
+## II- Vulnérabilité et Menaces
 
 ### Serveur DNS
 
