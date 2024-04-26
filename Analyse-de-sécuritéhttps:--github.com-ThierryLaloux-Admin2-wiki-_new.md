@@ -2,7 +2,7 @@
 | NOMS  |MATRICULE                            |
 |-----|-------------------------------------|
 | NOEL JUNIOR YANDO FOTSO  | HE202321    |
-| Wilfried zanmo           | HE202047    |
+| Wilfried Zanmo           | HE202047    |
 | Thierry Laloux           | HE202119    |
 
 # Analyse de Sécurités 
@@ -11,20 +11,19 @@
 
 Dans le cadre de notre cours d'administration système, nous avons appris à déployer des services et les sécuriser. Notre architecture comprend un serveur web, une base de données, un serveur mail, un serveur DNS et un réseau Docker. Ce rapport vise à présenter les différentes étapes de cette analyse, en mettant en lumière les spécificités de notre environnement.
 
-## 1.Identification des bien à protéger   
+## I.Identification des bien à protéger   
 
 ### Serveur VPS :
-Le serveur VPS constitue l'infrastructure principale hébergeant tous les conteneurs Docker. Il est impératif de garantir sa sécurité contre tout accès non autorisé.
+Vu que le serveur VPS va hébergé tous les logiciels et les données nécessaires au fonctionnement de notre infrastructure. Il est impératif de garantir sa sécurité contre tout accès non autorisé.   
 
-### Conteneurs Docker :
-Chaque conteneur Docker représente un bien à protéger :
+**1- bien à protéger**     
 
 * Nginx : Serveur Web hébergeant des sites web.
 * Serveur DNS (intersystemconsortuim/bind9): Assurant la résolution DNS pour le nom de domaine l2-5.ephec-ti.be.
 * Serveur de messagerie : Gérant les e-mails pour le domaine.
-* Base de données (Mariadb) : Stockant des données sensibles.
+* Base de données (Marida DB) : Stockant des données sensibles.
 * Serveur PHP : Exécutant des applications web dynamiques.
-* VPS (OVH): qui héberge tous les biens de notre infracteur  
+* VPS (OVH): qui héberge tous les biens de notre infrastructure  
 ### Données :
 Les données stockées dans la base de données ainsi que les e-mails et les informations de configuration du serveur de messagerie sont des biens critiques à protéger.
 
