@@ -8,11 +8,24 @@ Dans le cadre de notre cours d'administration système, nous avons appris à dé
 
 Nous avons identifié sur le schéma ci dessous les éléments essentiels au fonctionnement de notre système:
 
-- le vps 
-- serveur web ngnix (WWW et Blog)
-- Base de données Mariadb
-- Serveur PHP
-- Serveur Mail
+
+- Serveur VPS :
+Le serveur VPS constitue l'infrastructure principale hébergeant tous les conteneurs Docker. Il est impératif de garantir sa sécurité contre tout accès non autorisé.
+
+- Conteneurs Docker :
+Chaque conteneur Docker représente un bien à protéger :
+
+* Nginx : Serveur Web hébergeant des sites web.
+* Serveur DNS : Assurant la résolution DNS pour l'infrastructure.
+* Serveur de messagerie : Gérant les e-mails pour le domaine.
+* Base de données (DB) : Stockant des données sensibles.
+* Serveur PHP : Exécutant des applications web dynamiques.
+-Données :
+Les données stockées dans la base de données ainsi que les e-mails et les informations de configuration du serveur de messagerie sont des biens critiques à protéger.
+
+- Réseaux Docker :
+Les réseaux Docker, comme ceux séparant Nginx, PHP et la base de données, doivent être sécurisés pour limiter l'accès non autorisé entre les conteneurs. Il en advient de positionner la base de donner dans une zone réseau non-accessible par le public, certains serveurs devront pour leur cas être positionner dans une DMZ (Zone démilitarisé).
+
 
 
 ![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/df5a7e81-fad1-4714-83b2-b4bc471c7393)
