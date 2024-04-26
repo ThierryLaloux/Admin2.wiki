@@ -36,53 +36,35 @@ Ici nous allons présentés les vulnérabilités est les menaces de chaque bien
 
 ### Serveur DNS  
 
-**1.1- Menaces** 
-
-* Usurpation d'identité DNS (ID Spoofing)
-* Corruption de cache DNS (Cache Poisoning)   
-* Attaques par déni de service (DOS)
-* Risques en cas de dysfonctionnement du serveur
-
-1.2- Vulnérabilités
+**1.2- Vulnérabilités**
 
 * Le défaut de vérification d'authenticité et les lacunes en matière de sécurité réseau exposent les systèmes DNS à des risques de falsification de réponses et à des attaques potentielles qui compromettent l'intégrité des échanges DNS.    
 * Les serveurs DNS peuvent être vulnérables en raison de faiblesses dans le traitement des requêtes, de vulnérabilités d'amplification DNS et de failles de sécurité sur les hôtes serveurs, exposant ainsi les systèmes à des attaques potentielles.  
-* L'indisponibilité des services DNS peut empêcher l'accès à Internet, tandis que la perte de données web due à des configurations altérées peut causer des dommages irréparables     
+* L'indisponibilité des services DNS peut empêcher l'accès à Internet, tandis que la perte de données web due à des configurations altérées peut causer des dommages irréparables.  
 
+**1.1- Menaces** 
 
-### Serveur Web
+* Usurpation d'identité DNS (ID Spoofing)  
+* Corruption de cache DNS (Cache Poisoning)     
+* Attaques par déni de service (DOS)  
+* Risques en cas de dysfonctionnement du serveur       
 
-#### Attaques par déni de service (DOS)
-Les attaques par déni de service peuvent également cibler les serveurs Web, les rendant indisponibles pour les utilisateurs légitimes.
+### Serveur Web    
 
-##### Possibles vulnérabilités:
-- Vulnérabilités de traitement des requêtes HTTP (Les serveurs Web peuvent être submergés de requêtes HTTP invalides.)
-- Attaques de type Slowloris ou Slow POST (Les attaques qui ralentissent délibérément la réponse du serveur Web.)
-- Mauvais contrôle d'accès (Des failles dans les mécanismes de contrôle d'accès permettent aux attaquants d'accéder à des ressources sensibles.)
+**1.2- Vulnérabilités**  
 
-#### Failles cryptographiques
-Les failles cryptographiques sur les serveurs Web peuvent compromettre la confidentialité des données échangées avec les clients.
+* Les vulnérabilités de traitement des requêtes HTTP, telles que les attaques Slowloris ou Slow POST, ainsi que les lacunes dans le contrôle d'accès, peuvent permettre aux attaquants de submerger les serveurs web avec des requêtes invalides et d'accéder à des ressources sensibles.
+* L'utilisation de protocoles obsolètes ou vulnérables, des paramètres de chiffrement faibles et l'absence de chiffrement de bout en bout exposent les communications à des risques de compromission et de vulnérabilité aux attaques.  
+* Les permissions excessives sur la base de données, le manque de sécurité au niveau du serveur, l'absence de validation des entrées utilisateur et l'utilisation de requêtes SQL non paramétrées exposent la base de données à des risques d'accès non autorisés et de compromission des données.  
+* Le défaut de validation des entrées utilisateur et l'absence de stratégies de sécurité au niveau des navigateurs exposent les systèmes aux risques d'exécution de code malveillant et d'attaques XSS (Cross-Site Scripting).   
 
-##### Possibles vulnérabilités:
-- Utilisation de protocoles obsolètes ou vulnérables (Les protocoles de chiffrement obsolètes peuvent être vulnérables aux attaques.)
-- Faiblesse dans les paramètres de chiffrement (Des configurations de chiffrement faibles peuvent être facilement compromises.)
-- Absence de chiffrement de bout en bout (Les données échangées entre le serveur et le client ne sont pas suffisamment protégées.)
+**1.1- Menaces**
 
-#### Attaques par injection
-Les attaques par injection, comme les injections SQL, exploitent les failles dans les applications Web pour compromettre la sécurité des serveurs.
+* Attaques par déni de service (DOS)  
+* Failles cryptographiques  
+* Attaques par injection  
+* Attaques de type XSS  
 
-##### Possibles vulnérabilités:
-- Permissions excessives sur la base de données (Les utilisateurs ont plus de privilèges qu'ils n'en ont besoin.)
-- Manque de sécurité au niveau du serveur de base de données (La base de données n'est pas suffisamment protégée contre les accès non autorisés.)
-- Manque de validation des entrées utilisateur (Les entrées utilisateur ne sont pas correctement vérifiées avant d'être traitées.)
-- Utilisation de requêtes SQL non paramétrées (Les requêtes SQL sont construites dynamiquement sans utiliser de paramètres sécurisés.)
-
-#### Attaques de type XSS
-Les attaques XSS exploitent les failles dans les applications Web pour injecter et exécuter du code malveillant dans le navigateur des utilisateurs.
-
-##### Possibles vulnérabilités:
-- Manque de validation des entrées utilisateur (Les entrées utilisateur ne sont pas suffisamment filtrées pour éliminer le code malveillant.)
-- Absence de stratégies de sécurité au niveau du navigateur (Les navigateurs ne sont pas configurés pour détecter et bloquer les attaques XSS.)
 
 ## 3.Evaluation des Risques
 
