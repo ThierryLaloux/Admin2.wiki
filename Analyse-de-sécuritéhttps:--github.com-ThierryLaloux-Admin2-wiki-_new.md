@@ -36,13 +36,13 @@ Ici nous allons présentés les vulnérabilités est les menaces de chaque bien
 
 ### Serveur DNS  
 
-**1.2- Vulnérabilités**
+**1.1- Vulnérabilités**
 
 * Le défaut de vérification d'authenticité et les lacunes en matière de sécurité réseau exposent les systèmes DNS à des risques de falsification de réponses et à des attaques potentielles qui compromettent l'intégrité des échanges DNS.    
 * Les serveurs DNS peuvent être vulnérables en raison de faiblesses dans le traitement des requêtes, de vulnérabilités d'amplification DNS et de failles de sécurité sur les hôtes serveurs, exposant ainsi les systèmes à des attaques potentielles.  
 * L'indisponibilité des services DNS peut empêcher l'accès à Internet, tandis que la perte de données web due à des configurations altérées peut causer des dommages irréparables.  
 
-**1.1- Menaces** 
+**1.2- Menaces** 
 
 * Usurpation d'identité DNS (ID Spoofing)  
 * Corruption de cache DNS (Cache Poisoning)     
@@ -51,19 +51,23 @@ Ici nous allons présentés les vulnérabilités est les menaces de chaque bien
 
 ### Serveur Web    
 
-**1.2- Vulnérabilités**  
+**1.1- Vulnérabilités**  
 
 * Les vulnérabilités de traitement des requêtes HTTP, telles que les attaques Slowloris ou Slow POST, ainsi que les lacunes dans le contrôle d'accès, peuvent permettre aux attaquants de submerger les serveurs web avec des requêtes invalides et d'accéder à des ressources sensibles.
 * L'utilisation de protocoles obsolètes ou vulnérables, des paramètres de chiffrement faibles et l'absence de chiffrement de bout en bout exposent les communications à des risques de compromission et de vulnérabilité aux attaques.  
 * Les permissions excessives sur la base de données, le manque de sécurité au niveau du serveur, l'absence de validation des entrées utilisateur et l'utilisation de requêtes SQL non paramétrées exposent la base de données à des risques d'accès non autorisés et de compromission des données.  
 * Le défaut de validation des entrées utilisateur et l'absence de stratégies de sécurité au niveau des navigateurs exposent les systèmes aux risques d'exécution de code malveillant et d'attaques XSS (Cross-Site Scripting).   
 
-**1.1- Menaces**
+**1.2- Menaces**
 
 * Attaques par déni de service (DOS)  
 * Failles cryptographiques  
 * Attaques par injection  
-* Attaques de type XSS  
+* Attaques de type XSS    
+
+### Server Mail  
+
+**1.1- Vulnérabilités** 
 
 
 ## 3.Evaluation des Risques
