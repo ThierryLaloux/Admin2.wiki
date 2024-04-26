@@ -10,7 +10,7 @@
 
 Dans le cadre de notre cours d'administration système, nous avons appris à déployer des services et les sécuriser. Notre architecture comprend un serveur web, une base de données, un serveur mail, un serveur DNS et un réseau Docker. Ce rapport vise à présenter les différentes étapes de cette analyse, en mettant en lumière les spécificités de notre environnement.
 
-## identification des bien à protéger   
+## 1.Identification des bien à protéger   
 
 ### Serveur VPS :
 Le serveur VPS constitue l'infrastructure principale hébergeant tous les conteneurs Docker. Il est impératif de garantir sa sécurité contre tout accès non autorisé.
@@ -19,16 +19,16 @@ Le serveur VPS constitue l'infrastructure principale hébergeant tous les conten
 Chaque conteneur Docker représente un bien à protéger :
 
 * Nginx : Serveur Web hébergeant des sites web.
-* Serveur DNS : Assurant la résolution DNS pour l'infrastructure.
+* Serveur DNS (intersystemconsortuim/bind9): Assurant la résolution DNS pour le nom de domaine l2-5.ephec-ti.be.
 * Serveur de messagerie : Gérant les e-mails pour le domaine.
-* Base de données (DB) : Stockant des données sensibles.
+* Base de données (Mariadb) : Stockant des données sensibles.
 * Serveur PHP : Exécutant des applications web dynamiques.
-* VPS : qui héberge tous les biens de notre infracteur  
+* VPS (OVH): qui héberge tous les biens de notre infracteur  
 ### Données :
 Les données stockées dans la base de données ainsi que les e-mails et les informations de configuration du serveur de messagerie sont des biens critiques à protéger.
 
 ### Réseaux Docker :
-Les réseaux Docker, comme ceux séparant Nginx, PHP et la base de données, doivent être sécurisés pour limiter l'accès non autorisé entre les conteneurs. Il en advient de positionner la base de donner dans une zone réseau non-accessible par le public, certains serveurs devront pour leur cas être positionner dans une DMZ (Zone démilitarisé).
+Les réseaux Docker( DMZ et Db_net, séparant Nginx, PHP et la base de données), doivent être sécurisés pour limiter l'accès non autorisé entre les conteneurs. Il en advient de positionner la base de donner dans une zone réseau non-accessible par le public, certains serveurs devront pour leur cas être positionner dans une DMZ (Zone démilitarisé).
 
 Le schéma ci-dessous est une représentation logique de notre système:
 
@@ -43,7 +43,6 @@ Le schéma ci-dessous est une représentation logique de notre système:
 L'usurpation d'identité DNS est une méthode utilisée par les pirates pour falsifier les réponses DNS. Cela permet de diriger le trafic légitime vers des sites malveillants. Cette attaque tire parti des faiblesses dans la façon dont les serveurs DNS traitent les identifiants de requête.
 
 ##### Possibles causes de la vulnérabilité:
-- Prédictibilité des IDs DNS (Les identifiants de requête DNS peuvent être devinés facilement.)
 - Absence de vérification d'authenticité (Il n'y a pas de moyen fiable de vérifier si une réponse DNS est authentique ou falsifiée.)
 - Manque de sécurité sur le réseau (Le réseau n'est pas suffisamment protégé contre les attaques qui compromettent les échanges DNS.)
 
@@ -103,60 +102,142 @@ Les attaques XSS exploitent les failles dans les applications Web pour injecter 
 - Manque de validation des entrées utilisateur (Les entrées utilisateur ne sont pas suffisamment filtrées pour éliminer le code malveillant.)
 - Absence de stratégies de sécurité au niveau du navigateur (Les navigateurs ne sont pas configurés pour détecter et bloquer les attaques XSS.)
 
-### analyse des vulnérabilités
+## 3.Evaluation des Risques
 
-nous avons sélectionné et mis en œuvre des contre-mesures appropriées. Cela comprend l'utilisation de TLS pour sécuriser nos communicationssur tous les services. La mise en place de mesures de sécurité supplémentaires telles que les filtres anti-spam pour nos services mail, ainsi que l'application de bonnes pratiques de sécurité dans la configuration de nos serveurs.
+### Serveur DNS
 
-| #   | Menace                              | Probabilité | Impact                    | Estimation du Risque | Contre-mesure                                    |
-|-----|-------------------------------------|-------------|---------------------------|----------------------|--------------------------------------------------|
-| 1   | Perte de données (panne disque)    | Moyenne     | Fort                      | Élevé                | Backup hors site                                 |
-| 2   | Injections SQL                     | Moyen       | Faible (pas d'info critique)| Moyen               | Sécurisation des champs d'input                  |
-| 3   | Accès non autorisé depuis le réseau| Moyenne     | Fort                      | Élevé                | Sécurisation des accès administrateur et ségrégation en VLANs |
-| 4   | Intrusion physique                 | Moyenne     | Fort                      | Élevé                | Accès protégé au local                          |
-| 5   | Déni de service (interne)          | Faible      | Faible (service non essentiel)| Faible            | Système de détection de DoS                     |
-| 6   | Bruteforce                          | Moyenne     | Moyen                     | Moyen                | Renforcement de l'authentification et des politiques de mots de passe |
-| 7   | Erreur de configuration             | Moyenne     | Moyen                     | Moyen                | Mise en place de processus de gestion des configurations sécurisées |
-| 8   | Attaques de reconnaissance          | Moyenne     | Moyen                     | Moyen                | Surveillance du réseau et utilisation de pare-feu et de systèmes de détection d'intrusion |
-| 9   | Modification de fichiers critiques  | Faible      | Fort                      | Moyen                | Surveillance des modifications de fichiers et utilisation de contrôles d'accès |
-| 10  | Attaque de DNS spoofing             | Faible      | Fort                      | Moyen                | Configuration sécurisée du serveur DNS et surveillance du trafic DNS |
-| 11  | Attaque par cache poisoning         | Faible      | Moyen                     | Faible               | Mise à jour régulière des serveurs DNS et surveillance du trafic DNS |
-| 12  | Faille du système d'exploitation    | Faible      | Fort                      | Moyen                | Application des correctifs de sécurité et configuration sécurisée du système |
-| 13  | Intrusion physique sur le site      | Faible      | Fort                      | Moyen                | Mise en place de mesures physiques de sécurité telles que les alarmes et les contrôles d'accès |
+| Menace               | Probabilité | Impact | Estimation du Risque | Contre-mesure |
+|----------------------|-------------|--------|-----------------------|---------------|
+| ID Spoofing (5.2.1)  | Faible      | Fort   | Moyen                 | DNSSEC        |
+| Corruption de Cache DNS (5.2.1) | Faible | Fort | Moyen                 | DNSSEC        |
+| DOS (Denial Of Service) (5.2.2) | Moyenne | Fort | Elevé               | Serveur de backup |
+| Intégrité des hôtes | Faible      | Fort   | Moyen                 | Serveur de backup, Sauvegarde des configurations |
 
-## 4.Contres mesures 
-*ces contre mesures sont des proposition de chatgpt*
+### Serveur Web
 
-Afin de contrer les risques identifiés, nous avons pris les mesures suivantes :
+| Menace               | Probabilité | Impact | Estimation du Risque | Contre-mesure |
+|----------------------|-------------|--------|-----------------------|---------------|
+| DOS (Denial Of Service) (5.2.2) | Moyenne | Fort | Elevé               | Serveur de backup |
+| Mauvais Contrôle d'Accès (6.2) | Moyenne | Fort | Elevé                | Filtrage d'accès et isolation des services |
+| Faille Cryptographique (6.2) | Haute     | Moyen  | Elevé               | Mise à jour et sécurisation HTTPS |
+| Attaque par Injection | Faible     | Fort   | Moyen                 | Sécurisation des champs inputs et requêtes paramétrées |
+| Scripting Inter Site (XSS) | Faible | Moyen | Moyen                 | Mise à jour, surveillance et pare-feu adéquat |
+| Intégrité des hôtes | Faible     | Fort   | Moyen                 | Serveur de backup, Sauvegarde des configurations |
+| Mauvaise Réputation de l'Entreprise | Faible | Fort | Faible           | Mise à jour et sécurisation HTTPS |
+| Altération/Violation des Données | Moyen | Fort | Moyen               | Isolation virtuelle de la base de données, Attribution des privilèges minimum aux utilisateurs |
 
-### contrer les ménaces sur la confidentialité :
+### Serveur Mail
 
-Bruteforce: Renforcement des politiques de mots de passe avec des exigences de complexité et des verrouillages automatiques après un certain nombre de tentatives infructueuses. en s'aidant de plateforme spécialisée de gestion de mot de passe.
-Erreur de configuration: Révision régulière des configurations pour s'assurer qu'elles sont conformes aux normes de sécurité et aux meilleures pratiques. utiliser des commandes de checking des configuration, pour verifier nos fichiers de configurations.
-Attaques de reconnaissance: Surveillance du trafic réseau et mise en place de firewalls pour détecter et bloquer les activités de reconnaissance suspectes.
+| Menace               | Probabilité | Impact | Estimation du Risque | Contre-mesure |
+|----------------------|-------------|--------|-----------------------|---------------|
+| DOS (Denial Of Service) (5.2.2) | Moyenne | Fort | Elevé               | Serveur de backup |
+| Mauvais Contrôle d'Accès (6.2) | Moyenne | Fort | Elevé                | Filtrage d'accès |
+| Faille Cryptographique (6.2) | Haute    | Moyen  | Elevé                | Mise à jour et encryption TLS |
+| Faille de Confidentialité | Moyenne | Moyen | Moyen                   | Encryption TLS et filtrage d'accès |
+| Intégrité des Données | Haute    | Fort   | Elevé                   | Encryption TLS |
+| Intégrité des Services Mails | Moyenne | Fort | Elevé                   | Pare-feu, DMZ, gestion d'accès et validation des configurations |
+| Intégrité des hôtes | Faible     | Fort   | Moyen                   | Serveur de backup, Sauvegarde des configurations |
+| Spam | Haute | Fort | Très élevé                                | Filtrage des mails |
+| Mauvaise Réputation de l'Entreprise | Faible | Fort | Faible            | Encryption TLS, Filtrage d'accès, Signature des mails |
 
-### contrer les ménaces sur l'intégrité :
+## 4.Choix et Mise en Œuvre des Contre-Mesures 
 
-Modification de fichiers critiques: Mise en place de contrôles d'intégrité des fichiers pour détecter toute altération non autorisée. en utilisant des scripts qui par exple compare les hash des fichiers de configuration après des période regulières.
-Attaque de DNS spoofing et Cache poisoning: Utilisation de solutions de DNSSEC pour garantir l'authenticité et l'intégrité des enregistrements DNS.
+### Notre infrastructure se trouvant sur un vps, la compagnie propose et recommande des [tutoriels et des propotocoles](https://help.ovhcloud.com/csm/fr-vps-security-tips?id=kb_article_view&sysparm_article=KB0047708)
+ pour securiser son vps: 
+- Désactivation du mot de passe pour se connecter et l'authentification par clé RSA a été mise en place pour SSH.
+-Fail2Ban a été installé comme mesure de prévention des attaques par force brute
+-Création d'utilisateur avec moins de privilège que le root, pour nos taches quotidiennes.
+- configuration d'un pare-feu, et changement des ports par défaut comme celui de ssh pour éviter les attaque standards.
+N'ayant pas physiquement accès à notre vps nous partirons du postulat que tout est fait pour maximiser la sécurité physique (incendie, delestage, inondation, vadalisme)
 
-### contrer les ménaces sur la disponibilité :
+### DNSSEC
+Le DNSSEC (Domain Name System Security Extensions) est une extension du DNS qui sécurise les requêtes DNS en utilisant la cryptographie asymétrique. Il assure l'authenticité des données DNS en signant les enregistrements de ressources avec des clés publiques et privées.
 
-Attaque par déni de services (DDoS): Déploiement de solutions de détection et de mitigation des attaques DDoS pour minimiser l'impact des tentatives de saturation. comme les reverse proxy.
-Faille du système d'exploitation: Application régulière de correctifs de sécurité et de mises à jour pour combler les vulnérabilités connues.
-Intrusion physique sur le site: Renforcement des mesures de sécurité physique telles que des systèmes de surveillance et de contrôle d'accès pour limiter les risques d'intrusion.
+### Serveurs de Backup
+Les serveurs de backup sont des dispositifs utilisés pour maintenir la disponibilité des services en cas de panne ou d'attaque sur le serveur principal. Ils stockent également des sauvegardes des données pour garantir leur intégrité.
 
-## 5.Gestion des risques résiduels et procédures de détection/réaction/récupération
+### Filtrage d'Accès
+Le filtrage d'accès consiste à contrôler le trafic entrant et sortant d'un réseau en fonction de règles définies. Il restreint l'accès aux ressources uniquement aux utilisateurs autorisés, basé sur des critères tels que les adresses IP, les ports ou les protocoles.
 
-Bien que nous ayons pris des mesures pour atténuer les risques, il est essentiel de reconnaître l'existence de risques résiduels. Pour anticiper ces derniers, nous avons développé des procédures complètes de détection, de réaction et de récupération en cas d'incident. Ces procédures comprennent :
+### Isolation des Services
+L'isolation des services implique la séparation des différents services pour prévenir les interactions indésirables entre eux. Elle renforce la sécurité en empêchant qu'une défaillance dans un service n'affecte les autres.
 
-### Détection proactive: 
-Mise en place de systèmes de surveillance continue pour détecter les activités anormales ou les tentatives d'intrusion. Mise en place d'une surveillance en temps réel avec Nmap et wireshark combiné.
+### Mises à Jour
+Les mises à jour consistent à appliquer les correctifs de sécurité et les nouvelles fonctionnalités aux logiciels et aux systèmes pour garantir leur fiabilité et leur sécurité. Elles sont essentielles pour contrer les vulnérabilités connues et améliorer la protection des données.
 
-### Réaction immédiate: 
-Activation de plans d'intervention prédéfinis pour répondre rapidement aux incidents et limiter leur propagation.
+### Sécurisation HTTPS
+Le HTTPS (Hypertext Transfer Protocol Secure) sécurise les échanges de données sur le web en utilisant le protocole TLS (Transport Layer Security). Il assure la confidentialité et l'intégrité des données en chiffrant les communications entre le client et le serveur. Toutes les requêtes sur le port 80 sont redirigées vers le port 443 pour garantir une connexion sécurisée via HTTPS
 
-### Récupération efficace: 
-Utilisation de stratégies de sauvegarde régulières et de plans de reprise d'activité pour restaurer les services affectés et garantir la continuité des opérations.
+### Pare-feu
+Un pare-feu est un dispositif de sécurité réseau qui filtre le trafic en fonction de règles prédéfinies pour bloquer les menaces et les connexions non autorisées. Il protège le réseau contre les attaques telles que les scripts malveillants et les tentatives d'intrusion.
+
+### Encryption TLS
+Le TLS (Transport Layer Security) est un protocole de cryptage utilisé pour sécuriser les échanges de données sur Internet. Il utilise des clés publiques et privées pour authentifier les parties et chiffrer les données en transit, garantissant ainsi leur confidentialité et leur intégrité. Le site web est certifié HTTPS grâce à Let's Encrypt, certifiant également le nom de domaine l2-5.ephec-ti.be
+
+### Filtrage Anti-Spam
+Le filtrage anti-spam est une technique utilisée pour identifier et bloquer les emails non sollicités et malveillants. Il utilise diverses méthodes telles que les listes blanches, les listes noires et l'analyse heuristique pour détecter et filtrer le spam.
+
+### Sauvegarde des Configurations de l'Hôte VPS
+La sauvegarde des configurations de l'hôte VPS (Virtual Private Server) consiste à stocker des copies des paramètres et des configurations du serveur pour restaurer rapidement son état en cas de défaillance ou de perte de données.
+
+### Mise en Paramètres des Requêtes SQL
+La mise en paramètres des requêtes SQL consiste à utiliser des paramètres pour les requêtes SQL afin de prévenir les attaques par injection SQL. Elle rend les requêtes insensibles aux manipulations malveillantes en les rendant statiques et non exécutables.
+
+### Signature des Mails
+La signature des mails est une méthode qui ajoute une signature électronique aux emails sortants pour prouver leur authenticité et leur origine légitime. Elle utilise des clés publiques et privées pour signer et vérifier les messages, renforçant ainsi la confiance dans la communication par email.
+
+### Isolation Virtuelle de la Base de Données
+L'isolation virtuelle de la base de données sépare le serveur web et la base de données dans des environnements virtuels distincts pour empêcher les accès non autorisés et limiter les risques de compromission des données sensibles.
+
+### Attribution des Privilèges Minimum aux Utilisateurs
+L'attribution des privilèges minimum aux utilisateurs consiste à limiter les autorisations d'accès aux données en fonction des besoins spécifiques de chaque utilisateur. Cela réduit les risques de violation des données en restreignant l'accès aux seules actions nécessaires.
+
+NB: les attaques issues de failles de securité liées à l'application web ne seront pas trop pris en compte ici car elles dépendent des develloppeurs.
+
+## 5. Gestion des Risques Résiduels et Procédures de Détection/Réaction/Récupération
+
+Après avoir identifié les vulnérabilités et mis en place des contre-mesures, il est essentiel de gérer les risques résiduels et d'établir des procédures de détection, de réaction et de récupération en cas d'incidents de sécurité. Cette section aborde ces aspects pour assurer la continuité opérationnelle et la sécurité des systèmes informatiques.
+
+### Risques Résiduels
+
+Les risques résiduels sont les risques qui subsistent même après la mise en place de mesures de sécurité. Ils nécessitent une gestion continue pour minimiser leur impact sur les systèmes et les données. Les principaux risques résiduels identifiés sont :
+
+- Attaques par injection SQL
+- Scripts inter-site (XSS)
+- Vulnérabilités dans les logiciels et les protocoles utilisés
+- Altération/violation des données
+- Altération/violation des données de la base de données
+
+### Procédures de Détection
+
+La détection précoce des incidents de sécurité est cruciale pour limiter leur impact et prévenir toute compromission des systèmes. Les procédures de détection comprennent :
+
+- Surveillance en temps réel du trafic réseau pour détecter les activités suspectes
+- Analyse des journaux système et des fichiers de logs pour repérer les anomalies
+- Utilisation de systèmes de détection d'intrusion pour identifier les tentatives d'accès non autorisées
+- Mise en place de scanners de vulnérabilités pour repérer les failles de sécurité potentielles
+
+### Procédures de Réaction
+
+En cas d'incident de sécurité avéré, des procédures de réaction doivent être mises en œuvre pour contenir la menace et restaurer l'intégrité des systèmes. Les étapes typiques de réaction comprennent :
+
+- Isolation des systèmes compromis pour éviter la propagation de l'attaque
+- Analyse approfondie de l'incident pour comprendre sa nature et son origine
+- Notification des parties prenantes concernées, y compris les autorités compétentes et les clients
+- Restauration des systèmes à partir des sauvegardes disponibles
+- Renforcement des mesures de sécurité pour prévenir de futures attaques similaires
+
+### Procédures de Récupération
+
+Une fois que la menace est contenue et que les systèmes sont sécurisés, des procédures de récupération sont nécessaires pour rétablir pleinement les opérations. Cela implique :
+
+- Vérification de l'intégrité des données et des systèmes restaurés
+- Rétablissement progressif des services pour minimiser l'impact sur les utilisateurs
+- Évaluation post-incident pour identifier les leçons apprises et améliorer les mesures de sécurité
+- Formation du personnel sur les meilleures pratiques de sécurité et les procédures à suivre en cas d'incident similaire à l'avenir
+
+La gestion efficace des risques résiduels et la mise en place de procédures de détection, de réaction et de récupération sont essentielles pour assurer la résilience des systèmes informatiques face aux menaces de sécurité.
+
 
 # Conclusion
 
@@ -168,3 +249,5 @@ Cette analyse approfondie des risques et des contre-mesures associées représen
  copilot;
  System Administration Ethics :
 Ten Commandments for Security and Compliance in a Modern Cyber World Igor Ljubuncic, Tom Litterer 2019.
+https://github.com/Correba/T206/wiki/Analyse-de-s%C3%A9curit%C3%A9-:-l1%E2%80%901
+https://github.com/CiamalaKombeGreg/Sys-II/wiki/Rapport-analyse-s%C3%A9curit%C3%A9#11-serveur-vps-
