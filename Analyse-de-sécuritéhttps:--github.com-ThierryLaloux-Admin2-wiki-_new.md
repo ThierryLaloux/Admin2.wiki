@@ -136,7 +136,7 @@ Ici nous allons présentés les vulnérabilités est les menaces de chaque bien
 
 ## IV- Choix Et Mise En Œuvre Des Contre-Mesures 
 
-Notre infrastructure se trouvant sur un vps, la compagnie propose et recommande des [tutoriels et des propotocoles](https://help.ovhcloud.com/csm/fr-vps-security-tips?id=kb_article_view&sysparm_article=KB0047708)  
+Ces contre-mesures, visant à renforcer la sécurité de l'infrastructure, peuvent être appliquées à différents composants, notamment :
 
 **Nginx (Serveur Web) :**  
  
@@ -166,6 +166,8 @@ Notre infrastructure se trouvant sur un vps, la compagnie propose et recommande 
 * Utiliser des mécanismes de validation des entrées utilisateur pour prévenir les attaques par injection de code.    
 
 **VPS (OVH) :**  
+
+Notre infrastructure se trouvant sur un vps, la compagnie propose et recommande des [tutoriels et des propotocoles](https://help.ovhcloud.com/csm/fr-vps-security-tips?id=kb_article_view&sysparm_article=KB0047708)    
 
 * Renforcer l'accès au VPS en utilisant des clés SSH pour l'authentification et en désactivant l'accès root.  
 * Configurer des règles de pare-feu pour limiter l'accès au VPS depuis des adresses IP autorisées.  
