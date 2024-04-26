@@ -96,7 +96,7 @@ Ici nous allons présentés les vulnérabilités est les menaces de chaque bien
 * Attaques par exploit zero-day : Les attaquants peuvent utiliser des exploits zero-day, qui sont des vulnérabilités logicielles fraîchement découvertes et non corrigées, pour compromettre la sécurité du serveur.    
 * Fuites d'informations sensibles : Les données stockées sur le serveur VPS, telles que les informations clients, les mots de passe ou les données financières, peuvent être exposées en cas de faille de sécurité.  
 
-## 3.Evaluation des Risques
+## III- Evaluation Des Risques
 
 ### Serveur DNS
 
@@ -113,7 +113,7 @@ Ici nous allons présentés les vulnérabilités est les menaces de chaque bien
 |----------------------|-------------|--------|-----------------------|---------------|
 | DOS (Denial Of Service)  | Moyenne | Fort | Elevé               | Serveur de backup |
 | Mauvais Contrôle d'Accès  | Moyenne | Fort | Elevé                | Filtrage d'accès et isolation des services |
-| Faille Cryptographique ( | Haute     | Moyen  | Elevé               | Mise à jour et sécurisation HTTPS |
+| Faille Cryptographique  | Haute     | Moyen  | Elevé               | Mise à jour et sécurisation HTTPS |
 | Attaque par Injection | Faible     | Fort   | Moyen                 | Sécurisation des champs inputs et requêtes paramétrées |
 | Scripting Inter Site (XSS) | Faible | Moyen | Moyen                 | Mise à jour, surveillance et pare-feu adéquat |
 | Intégrité des hôtes | Faible     | Fort   | Moyen                 | Serveur de backup, Sauvegarde des configurations |
@@ -134,7 +134,7 @@ Ici nous allons présentés les vulnérabilités est les menaces de chaque bien
 | Spam | Haute | Fort | Très élevé                                | Filtrage des mails |
 | Mauvaise Réputation de l'Entreprise | Faible | Fort | Faible            | Encryption TLS, Filtrage d'accès, Signature des mails |
 
-## 4.Choix et Mise en Œuvre des Contre-Mesures 
+## IV- Choix Et Mise En Œuvre Des Contre-Mesures 
 
 Notre infrastructure se trouvant sur un vps, la compagnie propose et recommande des [tutoriels et des propotocoles](https://help.ovhcloud.com/csm/fr-vps-security-tips?id=kb_article_view&sysparm_article=KB0047708)
  pour securiser son vps: 
@@ -185,7 +185,7 @@ L'attribution des privilèges minimum aux utilisateurs consiste à limiter les a
 
 NB: les attaques issues de failles de securité liées à l'application web ne seront pas trop pris en compte ici car elles dépendent des develloppeurs.
 
-## 5. Gestion des Risques Résiduels et Procédures de Détection/Réaction/Récupération
+## V- Gestion des Risques Résiduels et Procédures de Détection/Réaction/Récupération
 
 Après avoir identifié les vulnérabilités et mis en place des contre-mesures, il est essentiel de gérer les risques résiduels et d'établir des procédures de détection, de réaction et de récupération en cas d'incidents de sécurité. Cette section aborde ces aspects pour assurer la continuité opérationnelle et la sécurité des systèmes informatiques.
 
@@ -231,7 +231,7 @@ Une fois que la menace est contenue et que les systèmes sont sécurisés, des p
 
 La gestion efficace des risques résiduels et la mise en place de procédures de détection, de réaction et de récupération sont essentielles pour assurer la résilience des systèmes informatiques face aux menaces de sécurité.
 
-## 6. Amélioration de l'infrastructure
+## VI- Amélioration de l'infrastructure
 
 ### Serveurs de Backup
 Les serveurs de backup sont des dispositifs utilisés pour maintenir la disponibilité des services en cas de panne ou d'attaque sur le serveur principal. Ils stockent également des sauvegardes des données pour garantir leur intégrité.
