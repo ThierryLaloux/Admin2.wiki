@@ -33,7 +33,7 @@ Les réseaux Docker( DMZ et Db_net, séparant Nginx, PHP et la base de données)
 Le schéma ci-dessous est une représentation logique de notre système:
 
 
-![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/df5a7e81-fad1-4714-83b2-b4bc471c7393)
+![schéma infrastructure Domain l2-5  ](https://cdn.discordapp.com/attachments/1194961095727796255/1233422859775508621/20240426_162044.jpg?ex=662d0a0d&is=662bb88d&hm=83a6607e52ca13f90c80dce5144327bd2752cc159aa226def11c465791cf98fe&)
 
 ## 2.Vulnérabilité et ménaces
 
