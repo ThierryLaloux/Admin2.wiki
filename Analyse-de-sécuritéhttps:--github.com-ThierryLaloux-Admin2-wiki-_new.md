@@ -142,7 +142,7 @@ Les attaques XSS exploitent les failles dans les applications Web pour injecter 
 
 ## 4.Choix et Mise en Œuvre des Contre-Mesures 
 
-### Notre infrastructure se trouvant sur un vps, la compagnie propose et recommande des [tutoriels et des propotocoles](https://help.ovhcloud.com/csm/fr-vps-security-tips?id=kb_article_view&sysparm_article=KB0047708)
+Notre infrastructure se trouvant sur un vps, la compagnie propose et recommande des [tutoriels et des propotocoles](https://help.ovhcloud.com/csm/fr-vps-security-tips?id=kb_article_view&sysparm_article=KB0047708)
  pour securiser son vps: 
 - Désactivation du mot de passe pour se connecter et l'authentification par clé RSA a été mise en place pour SSH.
 -Fail2Ban a été installé comme mesure de prévention des attaques par force brute
