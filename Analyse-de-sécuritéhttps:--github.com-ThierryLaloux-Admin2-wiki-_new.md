@@ -3,6 +3,7 @@
 |-----|-------------------------------------|
 | NOEL JUNIOR YANDO FOTSO  | HE202321    |
 | Wilfried zanmo           | HE202047    |
+| Thierry Laloux           | HE202119    |
 
 # Analyse de Sécurités 
 
