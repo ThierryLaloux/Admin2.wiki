@@ -30,38 +30,25 @@ Le schéma ci-dessous est une représentation logique de notre système:
 
 ![schéma infrastructure Domain l2-5  ](https://cdn.discordapp.com/attachments/1194961095727796255/1233422859775508621/20240426_162044.jpg?ex=662d0a0d&is=662bb88d&hm=83a6607e52ca13f90c80dce5144327bd2752cc159aa226def11c465791cf98fe&)
 
-## II- Vulnérabilité et Menaces
+## II- Vulnérabilités et Menaces
 
-### Serveur DNS
+Ici nous allons présentés les vulnérabilités est les menaces de chaque bien  
 
-#### Usurpation d'identité DNS (ID Spoofing)
-L'usurpation d'identité DNS est une méthode utilisée par les pirates pour falsifier les réponses DNS. Cela permet de diriger le trafic légitime vers des sites malveillants. Cette attaque tire parti des faiblesses dans la façon dont les serveurs DNS traitent les identifiants de requête.
+### Serveur DNS  
 
-##### Possibles causes de la vulnérabilité:
-- Absence de vérification d'authenticité (Il n'y a pas de moyen fiable de vérifier si une réponse DNS est authentique ou falsifiée.)
-- Manque de sécurité sur le réseau (Le réseau n'est pas suffisamment protégé contre les attaques qui compromettent les échanges DNS.)
+**1.1- Menaces** 
 
-#### Corruption de cache DNS (Cache Poisoning)
-La corruption de cache DNS est une attaque où les données dans le cache d'un serveur DNS sont altérées pour rediriger le trafic légitime vers des sites malveillants.
+* Usurpation d'identité DNS (ID Spoofing)
+* Corruption de cache DNS (Cache Poisoning)   
+* Attaques par déni de service (DOS)
+* Risques en cas de dysfonctionnement du serveur
 
-##### Possibles causes de la vulnérabilité:
-- Absence de validation des réponses DNS (Le serveur DNS ne vérifie pas si les réponses qu'il reçoit sont authentiques.)
-- Mauvaise définition d’autorisation (Des autorisations incorrectes peuvent permettre à des attaquants de modifier le cache DNS.)
+1.2- Vulnérabilités
 
-#### Attaques par déni de service (DOS)
-Les attaques par déni de service peuvent perturber le fonctionnement normal des serveurs DNS en les submergeant de demandes illégitimes.
+* Le défaut de vérification d'authenticité et les lacunes en matière de sécurité réseau exposent les systèmes DNS à des risques de falsification de réponses et à des attaques potentielles qui compromettent l'intégrité des échanges DNS.    
+* Les serveurs DNS peuvent être vulnérables en raison de faiblesses dans le traitement des requêtes, de vulnérabilités d'amplification DNS et de failles de sécurité sur les hôtes serveurs, exposant ainsi les systèmes à des attaques potentielles.  
+* L'indisponibilité des services DNS peut empêcher l'accès à Internet, tandis que la perte de données web due à des configurations altérées peut causer des dommages irréparables     
 
-##### Possibles vulnérabilités:
-- Faiblesse dans le traitement des requêtes DNS (Les serveurs DNS peuvent ne pas être suffisamment robustes pour gérer un grand nombre de requêtes.)
-- Vulnérabilités d'amplification DNS (Les attaquants peuvent exploiter des vulnérabilités dans les protocoles DNS pour amplifier leurs attaques.)
-- Faille d'intégrité des hôtes serveurs (Des failles dans la sécurité des hôtes serveurs peuvent rendre le serveur DNS vulnérable aux attaques.)
-
-#### Risques en cas de dysfonctionnement du serveur:
-En cas de panne du serveur (VPS) ou du fournisseur (OVH), les données des serveurs DNS peuvent être perdues, ce qui entraîne une indisponibilité du service.
-
-##### Possibles vulnérabilités:
-- Indisponibilité des services DNS (Les utilisateurs ne peuvent pas accéder aux services Internet.)
-- Perte des données web (Les configurations DNS et les données des domaines peuvent être irrémédiablement endommagées.)
 
 ### Serveur Web
 
