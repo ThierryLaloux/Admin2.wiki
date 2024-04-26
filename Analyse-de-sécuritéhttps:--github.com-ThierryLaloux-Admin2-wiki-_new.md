@@ -23,6 +23,7 @@ Chaque conteneur Docker représente un bien à protéger :
 * Serveur de messagerie : Gérant les e-mails pour le domaine.
 * Base de données (DB) : Stockant des données sensibles.
 * Serveur PHP : Exécutant des applications web dynamiques.
+* VPS : qui héberge tous les biens de notre infracteur  
 ### Données :
 Les données stockées dans la base de données ainsi que les e-mails et les informations de configuration du serveur de messagerie sont des biens critiques à protéger.
 
