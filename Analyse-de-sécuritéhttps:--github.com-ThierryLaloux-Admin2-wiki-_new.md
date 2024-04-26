@@ -81,6 +81,20 @@ Ici nous allons présentés les vulnérabilités est les menaces de chaque bien
 * Menaces sur la disponibilité  
 * Le courrier indésirable
 
+### server VPS 
+ 
+**1.1- Vulnérabilités** 
+  
+* Vulnérabilités réseau : Les ports ouverts et mal sécurisés ainsi que les configurations de pare-feu inappropriées peuvent rendre le serveur vulnérable aux attaques réseau.  
+* Manque de mises à jour de sécurité : Le défaut de mise à jour régulière du système d'exploitation et des logiciels peut laisser le serveur exposé à des vulnérabilités connues.  
+* Accès non autorisés : Les accès non autorisés aux ressources système ou aux données stockées sur le serveur peuvent compromettre sa sécurité.  
+* Fuites d'informations sensibles : Les informations sensibles stockées sur le serveur, telles que les mots de passe ou les données clients, peuvent être exposées en cas de faille de sécurité.  
+
+**1.2- Menaces**   
+
+* Exploitation des vulnérabilités logicielles : Les logiciels sur le serveur VPS peuvent contenir des vulnérabilités qui peuvent être exploitées par des attaquants pour accéder au système ou aux données.  
+* Attaques par exploit zero-day : Les attaquants peuvent utiliser des exploits zero-day, qui sont des vulnérabilités logicielles fraîchement découvertes et non corrigées, pour compromettre la sécurité du serveur.    
+* Fuites d'informations sensibles : Les données stockées sur le serveur VPS, telles que les informations clients, les mots de passe ou les données financières, peuvent être exposées en cas de faille de sécurité.  
 
 ## 3.Evaluation des Risques
 
