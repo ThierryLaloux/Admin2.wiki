@@ -25,12 +25,6 @@ Vu que le serveur VPS va hébergé tous les logiciels et les données nécessair
 * Serveur PHP : Exécutant des applications web dynamiques.
 * VPS (OVH): qui héberge tous les biens de notre infrastructure   
  
-### Données :
-Les données stockées dans la base de données ainsi que les e-mails et les informations de configuration du serveur de messagerie sont des biens critiques à protéger.
-
-### Réseaux Docker :
-Les réseaux Docker( DMZ et Db_net, séparant Nginx, PHP et la base de données), doivent être sécurisés pour limiter l'accès non autorisé entre les conteneurs. Il en advient de positionner la base de donner dans une zone réseau non-accessible par le public, certains serveurs devront pour leur cas être positionner dans une DMZ (Zone démilitarisé).
-
 Le schéma ci-dessous est une représentation logique de notre système:
 
 
