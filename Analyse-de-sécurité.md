@@ -2,19 +2,18 @@
 
 ## Introduction
 
-Dans le cadre de notre cours d'administration système, nous avons appris à deployer des services et les sécuriser. Notre architecture comprend un serveur web, une base de données, un serveur mail, un serveur DNS et un réseau Docker. Ce rapport vise à présenter les différentes étapes de cette analyse, en mettant en lumière les spécificités de notre environnement.
+Dans le cadre de notre cours d'administration système, nous avons appris à déployer des services et les sécuriser. Notre architecture comprend un serveur web, une base de données, un serveur mail, un serveur DNS et un réseau Docker. Ce rapport vise à présenter les différentes étapes de cette analyse, en mettant en lumière les spécificités de notre environnement.
 
-## 1.identification des bien à protéger
+## identification des bien à protéger   
 
 Nous avons identifié sur le schéma ci dessous les éléments essentiels au fonctionnement de notre système:
-- Internet
-- Client (pc connecté à internet)
+
+- le vps 
 - serveur web ngnix (WWW et Blog)
 - Base de données Mariadb
 - Serveur PHP
 - Serveur Mail
-- switch
-- routeur
+
 
 ![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/df5a7e81-fad1-4714-83b2-b4bc471c7393)
 
