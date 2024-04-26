@@ -235,9 +235,8 @@ Cette analyse approfondie des risques et des contre-mesures associées représen
 
 # Bibliographie && sources
 
- chatgpt;
- copilot;
- System Administration Ethics :
-Ten Commandments for Security and Compliance in a Modern Cyber World Igor Ljubuncic, Tom Litterer 2019.
-https://github.com/Correba/T206/wiki/Analyse-de-s%C3%A9curit%C3%A9-:-l1%E2%80%901
-https://github.com/CiamalaKombeGreg/Sys-II/wiki/Rapport-analyse-s%C3%A9curit%C3%A9#11-serveur-vps-
+**chatgpt**;  
+**copilot**;     
+**System Administration Ethics** :  Ten Commandments for Security and Compliance in a Modern Cyber World Igor Ljubuncic, Tom Litterer 2019.   
+https://github.com/Correba/T206/wiki/Analyse-de-s%C3%A9curit%C3%A9-:-l1%E2%80%901   
+**cours d'administration et réseaux :**  https://epheclln.github.io/admin-II/th%C3%A9orie/4.1.%20Analyse%20de%20s%C3%A9curit%C3%A9.html
