@@ -150,11 +150,8 @@ Notre infrastructure se trouvant sur un vps, la compagnie propose et recommande 
 - configuration d'un pare-feu, et changement des ports par défaut comme celui de ssh pour éviter les attaque standards.  
 N'ayant pas physiquement accès à notre vps nous partirons du postulat que tout est fait pour maximiser la sécurité physique (incendie, delestage, inondation, vadalisme)
 
-### DNSSEC
-Le DNSSEC (Domain Name System Security Extensions) est une extension du DNS qui sécurise les requêtes DNS en utilisant la cryptographie asymétrique. Il assure l'authenticité des données DNS en signant les enregistrements de ressources avec des clés publiques et privées.
-
-### Serveurs de Backup
-Les serveurs de backup sont des dispositifs utilisés pour maintenir la disponibilité des services en cas de panne ou d'attaque sur le serveur principal. Ils stockent également des sauvegardes des données pour garantir leur intégrité.
+### Pare-feu
+Un pare-feu est un dispositif de sécurité réseau qui filtre le trafic en fonction de règles prédéfinies pour bloquer les menaces et les connexions non autorisées. Il protège le réseau contre les attaques telles que les scripts malveillants et les tentatives d'intrusion.
 
 ### Filtrage d'Accès
 Le filtrage d'accès consiste à contrôler le trafic entrant et sortant d'un réseau en fonction de règles définies. Il restreint l'accès aux ressources uniquement aux utilisateurs autorisés, basé sur des critères tels que les adresses IP, les ports ou les protocoles.
@@ -165,14 +162,14 @@ L'isolation des services implique la séparation des différents services pour p
 ### Mises à Jour
 Les mises à jour consistent à appliquer les correctifs de sécurité et les nouvelles fonctionnalités aux logiciels et aux systèmes pour garantir leur fiabilité et leur sécurité. Elles sont essentielles pour contrer les vulnérabilités connues et améliorer la protection des données.
 
+### DNSSEC
+Le DNSSEC (Domain Name System Security Extensions) est une extension du DNS qui sécurise les requêtes DNS en utilisant la cryptographie asymétrique. Il assure l'authenticité des données DNS en signant les enregistrements de ressources avec des clés publiques et privées.
+
 ### Sécurisation HTTPS
 Le HTTPS (Hypertext Transfer Protocol Secure) sécurise les échanges de données sur le web en utilisant le protocole TLS (Transport Layer Security). Il assure la confidentialité et l'intégrité des données en chiffrant les communications entre le client et le serveur. Toutes les requêtes sur le port 80 sont redirigées vers le port 443 pour garantir une connexion sécurisée via HTTPS
 
-### Pare-feu
-Un pare-feu est un dispositif de sécurité réseau qui filtre le trafic en fonction de règles prédéfinies pour bloquer les menaces et les connexions non autorisées. Il protège le réseau contre les attaques telles que les scripts malveillants et les tentatives d'intrusion.
-
 ### Encryption TLS
-Le TLS (Transport Layer Security) est un protocole de cryptage utilisé pour sécuriser les échanges de données sur Internet. Il utilise des clés publiques et privées pour authentifier les parties et chiffrer les données en transit, garantissant ainsi leur confidentialité et leur intégrité. Le site web est certifié HTTPS grâce à Let's Encrypt, certifiant également le nom de domaine l2-5.ephec-ti.be
+Le TLS (Transport Layer Security) est un protocole de cryptage utilisé pour sécuriser les échanges de données sur Internet. Il utilise des clés publiques et privées pour authentifier les parties et chiffrer les données en transit, garantissant ainsi leur confidentialité et leur intégrité. Le site web est certifié HTTPS grâce à Let's Encrypt, certifiant également le nom de domaine l2-5.ephec-ti.be pour DNS et le serveur mail.
 
 ### Filtrage Anti-Spam
 Le filtrage anti-spam est une technique utilisée pour identifier et bloquer les emails non sollicités et malveillants. Il utilise diverses méthodes telles que les listes blanches, les listes noires et l'analyse heuristique pour détecter et filtrer le spam.
@@ -187,10 +184,10 @@ La mise en paramètres des requêtes SQL consiste à utiliser des paramètres po
 La signature des mails est une méthode qui ajoute une signature électronique aux emails sortants pour prouver leur authenticité et leur origine légitime. Elle utilise des clés publiques et privées pour signer et vérifier les messages, renforçant ainsi la confiance dans la communication par email.
 
 ### Isolation Virtuelle de la Base de Données
-L'isolation virtuelle de la base de données sépare le serveur web et la base de données dans des environnements virtuels distincts pour empêcher les accès non autorisés et limiter les risques de compromission des données sensibles.
+L'isolation virtuelle de la base de données sépare le serveur web et la base de données dans des environnements virtuels distincts pour empêcher les accès non autorisés et limiter les risques de compromission des données sensibles; grâce à nous sous-réseaux de conteneurs DMZ et DB_net.
 
 ### Attribution des Privilèges Minimum aux Utilisateurs
-L'attribution des privilèges minimum aux utilisateurs consiste à limiter les autorisations d'accès aux données en fonction des besoins spécifiques de chaque utilisateur. Cela réduit les risques de violation des données en restreignant l'accès aux seules actions nécessaires.
+L'attribution des privilèges minimum aux utilisateurs consiste à limiter les autorisations d'accès aux données en fonction des besoins spécifiques de chaque utilisateur. Cela réduit les risques de violation des données en restreignant l'accès aux seules actions nécessaires. Le conteneur php se connecte non pas au root, mais à un nouvel utilisateur qui n'a accès à la base de données qu'en lecture
 
 NB: les attaques issues de failles de securité liées à l'application web ne seront pas trop pris en compte ici car elles dépendent des develloppeurs.
 
@@ -201,7 +198,9 @@ Après avoir identifié les vulnérabilités et mis en place des contre-mesures,
 ### Risques Résiduels
 
 Les risques résiduels sont les risques qui subsistent même après la mise en place de mesures de sécurité. Ils nécessitent une gestion continue pour minimiser leur impact sur les systèmes et les données. Les principaux risques résiduels identifiés sont :
-
+- Haute disponibilité
+- Redondance des infrastructures
+- Load balancing
 - Attaques par injection SQL
 - Scripts inter-site (XSS)
 - Vulnérabilités dans les logiciels et les protocoles utilisés
