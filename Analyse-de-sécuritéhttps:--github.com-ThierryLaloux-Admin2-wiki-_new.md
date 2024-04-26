@@ -136,52 +136,40 @@ Ici nous allons présentés les vulnérabilités est les menaces de chaque bien
 
 ## IV- Choix Et Mise En Œuvre Des Contre-Mesures 
 
-Notre infrastructure se trouvant sur un vps, la compagnie propose et recommande des [tutoriels et des propotocoles](https://help.ovhcloud.com/csm/fr-vps-security-tips?id=kb_article_view&sysparm_article=KB0047708)
- pour securiser son vps: 
-- Désactivation du mot de passe pour se connecter et l'authentification par clé RSA a été mise en place pour SSH.  
-- Fail2Ban a été installé comme mesure de prévention des attaques par force brute.     
-- Création d'utilisateur avec moins de privilège que le root, pour nos taches quotidiennes.  
-- configuration d'un pare-feu, et changement des ports par défaut comme celui de ssh pour éviter les attaque standards.  
-N'ayant pas physiquement accès à notre vps nous partirons du postulat que tout est fait pour maximiser la sécurité physique (incendie, delestage, inondation, vadalisme)
+Notre infrastructure se trouvant sur un vps, la compagnie propose et recommande des [tutoriels et des propotocoles](https://help.ovhcloud.com/csm/fr-vps-security-tips?id=kb_article_view&sysparm_article=KB0047708)  
 
-### Pare-feu
-Un pare-feu est un dispositif de sécurité réseau qui filtre le trafic en fonction de règles prédéfinies pour bloquer les menaces et les connexions non autorisées. Il protège le réseau contre les attaques telles que les scripts malveillants et les tentatives d'intrusion.
+**Nginx (Serveur Web) :**  
+ 
+* Utiliser HTTPS pour chiffrer les communications avec les sites web.  
+* Configurer des règles de pare-feu pour limiter l'accès au serveur.  
+* Mettre en place des journaux d'accès pour surveiller l'activité et détecter les anomalies.    
 
-### Filtrage d'Accès
-Le filtrage d'accès consiste à contrôler le trafic entrant et sortant d'un réseau en fonction de règles définies. Il restreint l'accès aux ressources uniquement aux utilisateurs autorisés, basé sur des critères tels que les adresses IP, les ports ou les protocoles.
+**Serveur DNS (Bind9) :**  
 
-### Isolation des Services
-L'isolation des services implique la séparation des différents services pour prévenir les interactions indésirables entre eux. Elle renforce la sécurité en empêchant qu'une défaillance dans un service n'affecte les autres.
+* Appliquer les mises à jour régulières pour corriger les vulnérabilités connues.  
+* Configurer correctement les zones DNS et les enregistrements pour éviter les attaques de déni de service et de détournement.    
 
-### Mises à Jour
-Les mises à jour consistent à appliquer les correctifs de sécurité et les nouvelles fonctionnalités aux logiciels et aux systèmes pour garantir leur fiabilité et leur sécurité. Elles sont essentielles pour contrer les vulnérabilités connues et améliorer la protection des données.
+**Serveur de messagerie :**  
 
-### DNSSEC
-Le DNSSEC (Domain Name System Security Extensions) est une extension du DNS qui sécurise les requêtes DNS en utilisant la cryptographie asymétrique. Il assure l'authenticité des données DNS en signant les enregistrements de ressources avec des clés publiques et privées.
+* Utiliser des filtres anti-spam et anti-phishing pour protéger les utilisateurs contre les e-mails malveillants.  
+* Configurer la validation des certificats pour sécuriser les connexions SMTP et IMAP.    
 
-### Sécurisation HTTPS
-Le HTTPS (Hypertext Transfer Protocol Secure) sécurise les échanges de données sur le web en utilisant le protocole TLS (Transport Layer Security). Il assure la confidentialité et l'intégrité des données en chiffrant les communications entre le client et le serveur. Toutes les requêtes sur le port 80 sont redirigées vers le port 443 pour garantir une connexion sécurisée via HTTPS
+**Base de données (MariaDB) :**  
 
-### Encryption TLS
-Le TLS (Transport Layer Security) est un protocole de cryptage utilisé pour sécuriser les échanges de données sur Internet. Il utilise des clés publiques et privées pour authentifier les parties et chiffrer les données en transit, garantissant ainsi leur confidentialité et leur intégrité. Le site web est certifié HTTPS grâce à Let's Encrypt, certifiant également le nom de domaine l2-5.ephec-ti.be pour DNS et le serveur mail.
+* Appliquer le principe du moindre privilège en limitant les droits d'accès aux utilisateurs.  
+* Chiffrer les données sensibles stockées dans la base de données.  
+* Mettre en œuvre des sauvegardes régulières pour prévenir la perte de données en cas d'incident.    
 
-### Filtrage Anti-Spam
-Le filtrage anti-spam est une technique utilisée pour identifier et bloquer les emails non sollicités et malveillants. Il utilise diverses méthodes telles que les listes blanches, les listes noires et l'analyse heuristique pour détecter et filtrer le spam.
+**Serveur PHP :**  
 
-### Sauvegarde des Configurations de l'Hôte VPS
-La sauvegarde des configurations de l'hôte VPS (Virtual Private Server) consiste à stocker des copies des paramètres et des configurations du serveur pour restaurer rapidement son état en cas de défaillance ou de perte de données.
+* Mettre à jour régulièrement PHP et les frameworks utilisés pour éviter l'exploitation de vulnérabilités connues.  
+* Utiliser des mécanismes de validation des entrées utilisateur pour prévenir les attaques par injection de code.    
 
-### Mise en Paramètres des Requêtes SQL
-La mise en paramètres des requêtes SQL consiste à utiliser des paramètres pour les requêtes SQL afin de prévenir les attaques par injection SQL. Elle rend les requêtes insensibles aux manipulations malveillantes en les rendant statiques et non exécutables.
+**VPS (OVH) :**  
 
-### Signature des Mails
-La signature des mails est une méthode qui ajoute une signature électronique aux emails sortants pour prouver leur authenticité et leur origine légitime. Elle utilise des clés publiques et privées pour signer et vérifier les messages, renforçant ainsi la confiance dans la communication par email.
-
-### Isolation Virtuelle de la Base de Données
-L'isolation virtuelle de la base de données sépare le serveur web et la base de données dans des environnements virtuels distincts pour empêcher les accès non autorisés et limiter les risques de compromission des données sensibles; grâce à nous sous-réseaux de conteneurs DMZ et DB_net.
-
-### Attribution des Privilèges Minimum aux Utilisateurs
-L'attribution des privilèges minimum aux utilisateurs consiste à limiter les autorisations d'accès aux données en fonction des besoins spécifiques de chaque utilisateur. Cela réduit les risques de violation des données en restreignant l'accès aux seules actions nécessaires. Le conteneur php se connecte non pas au root, mais à un nouvel utilisateur qui n'a accès à la base de données qu'en lecture
+* Renforcer l'accès au VPS en utilisant des clés SSH pour l'authentification et en désactivant l'accès root.  
+* Configurer des règles de pare-feu pour limiter l'accès au VPS depuis des adresses IP autorisées.  
+* Mettre en place une surveillance systématique des journaux pour détecter les activités suspectes.  
 
 NB: les attaques issues de failles de securité liées à l'application web ne seront pas trop pris en compte ici car elles dépendent des develloppeurs.
 
