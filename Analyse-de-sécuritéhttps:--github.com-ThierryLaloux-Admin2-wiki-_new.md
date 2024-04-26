@@ -67,7 +67,19 @@ Ici nous allons présentés les vulnérabilités est les menaces de chaque bien
 
 ### Server Mail  
 
-**1.1- Vulnérabilités** 
+**1.1- Vulnérabilités**  
+
+* Des erreurs de configuration peuvent entraîner la fuite d'informations sensibles stockées sur le serveur de messagerie.  
+* Les serveurs de messagerie sont susceptibles d'être attaqués par force brute pour accéder aux comptes e-mail.  
+* Les serveurs de messagerie peuvent être utilisés pour envoyer du spam ou des courriers de phishing, affectant leur réputation et entraînant un blocage.  
+* Les logiciels de serveur de messagerie peuvent contenir des vulnérabilités exploitées par des attaquants.  
+
+**1.2- Menaces**  
+
+* Menaces sur la confidentialité  
+* Menaces sur l’intégrité  
+* Menaces sur la disponibilité  
+* Le courrier indésirable
 
 
 ## 3.Evaluation des Risques
