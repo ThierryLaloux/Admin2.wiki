@@ -144,10 +144,10 @@ Les attaques XSS exploitent les failles dans les applications Web pour injecter 
 
 Notre infrastructure se trouvant sur un vps, la compagnie propose et recommande des [tutoriels et des propotocoles](https://help.ovhcloud.com/csm/fr-vps-security-tips?id=kb_article_view&sysparm_article=KB0047708)
  pour securiser son vps: 
-- Désactivation du mot de passe pour se connecter et l'authentification par clé RSA a été mise en place pour SSH.
--Fail2Ban a été installé comme mesure de prévention des attaques par force brute
--Création d'utilisateur avec moins de privilège que le root, pour nos taches quotidiennes.
-- configuration d'un pare-feu, et changement des ports par défaut comme celui de ssh pour éviter les attaque standards.
+- Désactivation du mot de passe pour se connecter et l'authentification par clé RSA a été mise en place pour SSH.  
+- Fail2Ban a été installé comme mesure de prévention des attaques par force brute.     
+- Création d'utilisateur avec moins de privilège que le root, pour nos taches quotidiennes.  
+- configuration d'un pare-feu, et changement des ports par défaut comme celui de ssh pour éviter les attaque standards.  
 N'ayant pas physiquement accès à notre vps nous partirons du postulat que tout est fait pour maximiser la sécurité physique (incendie, delestage, inondation, vadalisme)
 
 ### DNSSEC
