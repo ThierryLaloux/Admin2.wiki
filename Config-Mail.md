@@ -27,3 +27,6 @@ Ajoutez cette ligne à votre fichier de zone. ```l2-5.ephec-ti.be. IN TXT "v=spf
 
 ### DKIM   
 Exécutez la commande suivante pour vous assurer que l'e-mail provient bien du serveur de domaine et n'a pas été modifié, puis récupérez le résultat et ajoutez le au fichier de zone.  ```docker exec -it mailserver(nom du container) setup config dkim```
+On obtient quelque chose comme ceci.
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/d9c516ab-9c06-471d-ae18-ab8d9300b326)
+
