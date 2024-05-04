@@ -1,3 +1,6 @@
+**le PTR du VPS**  
+```IP : 54.37.12.148
+FQDN : mail.l2-5.ephec-ti.be.```
 # Récupération  des fichiers pour le container mail 
 ```
 DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mailserver/master" 
