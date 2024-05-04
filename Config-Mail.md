@@ -13,5 +13,5 @@ wget "${DMS_GITHUB_URL}/mailserver.env"
 ## certificats TLS  
 Nous avons généré de nouveaux certificats dans le conteneur web en Bash, puis nous les avons transférés du côté du serveur de messagerie à l'aide de la commande Docker Copy.
 ```certbot --nginx -d mail.lx-y.ephec-ti.be.```   
-```docker cp web:```        
+```docker cp web:/home/zawill/mail/etc/letsencrypt/live```        
 Nous avons effectuer un docker compose up pour démarrer le server mail
