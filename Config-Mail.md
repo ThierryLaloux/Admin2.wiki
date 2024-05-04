@@ -31,4 +31,7 @@ On obtient quelque chose comme ceci.
 ![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/d9c516ab-9c06-471d-ae18-ab8d9300b326)  
 
 ### DMARC
-permet d’annoncer aux autres serveurs mail ce qu’il faut faire en cas de réception de mail "douteux"
+permet d’annoncer aux autres serveurs mail ce qu’il faut faire en cas de réception de mail "douteux"  
+
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/2d2232db-5cd4-489b-920b-c138e6c4d8bd)
+
