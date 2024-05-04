@@ -33,5 +33,9 @@ On obtient quelque chose comme ceci.
 ### DMARC
 permet d’annoncer aux autres serveurs mail ce qu’il faut faire en cas de réception de mail "douteux"  
 
-![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/2d2232db-5cd4-489b-920b-c138e6c4d8bd)
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/2d2232db-5cd4-489b-920b-c138e6c4d8bd)  
+
+Voici le contenu final du fichier de zone.      
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/b09755f0-a53c-4918-adc0-e9425242d623)
+
 
