@@ -23,4 +23,7 @@ Nous avons généré de nouveaux certificats dans le conteneur web en Bash, puis
 Nous avons effectuer un docker compose up pour démarrer le server mail  
 
 ### SPF  
-Ajoutez cette ligne à votre fichier de zone. ```l2-5.ephec-ti.be. IN TXT "v=spf1 mx -all```  
+Ajoutez cette ligne à votre fichier de zone. ```l2-5.ephec-ti.be. IN TXT "v=spf1 mx -all``` 
+
+### DKIM   
+Exécutez la commande suivante pour vous assurer que l'e-mail provient bien du serveur de domaine et n'a pas été modifié, puis récupérez le résultat et ajoutez le au fichier de zone.  ```docker exec -it mailserver(nom du container) setup config dkim```
