@@ -14,4 +14,6 @@ pour renommer le vps de Thiery j'ai utiliser la commande suivante   ```sudo host
 
 ## Publication de votre Image Docker  
 Après vous être connecté à votre compte Docker Hub sur votre VPS, Il faudra pousser votre image sur Docker Hub avec la commande suivante :  
-```docker push votre_user_sur_docker_hub/image_name:version```  
+```docker push votre_user_sur_docker_hub/image_name:version```   
+Pour vérifier si l'opération a fonctionné, vous pouvez le vérifier **sur un autre VPS** en utilisant la commande suivante : 
+```docker run -p 8080:80 user/image:version``` 
