@@ -20,4 +20,8 @@ Pour vérifier si l'opération a fonctionné, vous pouvez le vérifier **sur un 
 
 ##  Mise en place de votre Swarm  
 
-```docker swarm init``` Pour initialiser un Swarm
+```docker swarm init``` Pour initialiser un Swarm  
+Puis sur l'un de vos VPS, choisissez de taper la commande suivante, et ce VPS sera considéré comme manager. Je l'ai exécuté sur celui de Thierry.
+```docker swarm join <token>```
+Et j'ai reçu le jeton suivant que j'ai exécuté sur l'autre VPS.
+```docker swarm join --token SWMTKN-1-6772601e02ey6ijra6xnt712m4ltfrb4fx238tqscj1lwpbaul-4fgup5hdbmpoeyli84rklyin2 54.37.13.118:2377```
