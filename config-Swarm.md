@@ -30,4 +30,5 @@ Vous pouvez taper ```docker node ls``` pour lister les nodes
 ![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/ac80ece9-14e3-4be0-ba24-b28980848b89)  
 
 ## Docker Service
+Pour créer (ou modifier) un service, vous allez utiliser docker service.
 j'ai exécuté cette commande sur le vps manager ```docker service create --name web -p 8080:80 --replicas 2 votre_user/votre_image:version```
