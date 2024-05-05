@@ -31,4 +31,11 @@ Vous pouvez taper ```docker node ls``` pour lister les nodes
 
 ## Docker Service
 Pour créer (ou modifier) un service, vous allez utiliser docker service.   
-j'ai exécuté cette commande sur le vps manager ```docker service create --name web -p 8080:80 --replicas 2 votre_user/votre_image:version```
+j'ai exécuté cette commande sur le vps manager ```docker service create --name web -p 8080:80 --replicas 2 votre_user/votre_image:version```   
+
+## Résumé des commandes
+```docker swarm``` pour créer et rejoindre le cluster  
+```docker node``` pour gérer les nœuds constituant le cluster  
+```docker service``` pour gérer les services tournant sur votre cluster  
+
+## DNS Round robin
