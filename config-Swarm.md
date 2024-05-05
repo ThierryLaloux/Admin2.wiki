@@ -11,3 +11,7 @@ Ensuite, nous avons effectué la construction de notre image à l'aide de la com
  ```docker build -t votre_user_sur_docker_hub/image_name:version .```
 
 pour renommer le vps de Thiery j'ai utiliser la commande suivante   ```sudo hostnamectl set-hostname thivps```
+
+## Publication de votre Image Docker  
+Après vous être connecté à votre compte Docker Hub sur votre VPS, Il faudra pousser votre image sur Docker Hub avec la commande suivante :  
+```docker push votre_user_sur_docker_hub/image_name:version```  
