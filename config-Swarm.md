@@ -26,4 +26,5 @@ Puis sur l'un de vos VPS, choisissez de taper la commande suivante, et ce VPS se
 Et j'ai reçu le jeton suivant que j'ai exécuté sur l'autre VPS.
 ```docker swarm join --token SWMTKN-1-6772601e02ey6ijra6xnt712m4ltfrb4fx238tqscj1lwpbaul-4fgup5hdbmpoeyli84rklyin2 54.37.13.118:2377```  
 Pour voir si votre docker host fait bien partie d’un Docker Swarm, vous pouvez taper ceci. ```docker info (et regardez dans la section 'swarm')```  
+Vous pouvez taper ```docker node ls``` pour lister les nodes
 ![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/ac80ece9-14e3-4be0-ba24-b28980848b89)
