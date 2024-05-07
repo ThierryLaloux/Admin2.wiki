@@ -4,6 +4,7 @@ git clone https://github.com/xavier-dubruille/woodytoys.git
 ```
 puis nous avons fait un ```docker-compose --build ``` suivit de ```./build_push.sh``` 
 
+```
 #!/bin/bash
 
 set -e
