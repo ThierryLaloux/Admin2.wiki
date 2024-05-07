@@ -46,6 +46,8 @@ nous allons diviser le travail en plusieurs parties pour une meilleure organisat
 1. **Observation des limitations :**
    - Utilisation de la console web ou de la commande `time wget -r <votre_url>` pour évaluer les performances actuelles.
    - Identifier les ralentissements artificiels introduits dans chaque service.
+![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/27c0de68-876e-4965-b40f-6105e9328f44)
+
 
 2. **Augmentation des réplicas :**
    - Modifier le fichier `docker-compose.yml` pour augmenter le nombre de réplicas.
@@ -79,7 +81,7 @@ time wget -r http://localhost:80
    docker stack deploy -c docker-compose.yml l2-5_stack
    ```
 
-3. À l'aide de la console web ou de la commande `time wget -r`, évaluez à nouveau les performances.
+3. À l'aide de la console web ou de la commande `time wget -r http://localhost:80/`, évaluez à nouveau les performances.
 
 ### b) Amélioration des performances avec Docker Swarm :
 
