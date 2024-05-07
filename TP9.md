@@ -2,7 +2,41 @@ nous avons commancer par cloner le repo prof
 ```
 git clone https://github.com/xavier-dubruille/woodytoys.git
 ```
-puis nous avons fait un ```docker-compose --build ``` suivit de ```./build_push.sh``` nous avons rencontré des problèmes d'authentifications
+puis nous avons fait un ```docker-compose --build ``` suivit de ```./build_push.sh``` 
+
+#!/bin/bash
+
+set -e
+
+default_version="3"
+version=${1:-"$default_version"}
+
+docker build -t zawil/woody_api:"$version" api
+docker tag zawil/woody_api:"$version" zawil/woody_api:latest
+
+docker build -t zawil/woody_rp:"$version" reverse-proxy
+docker tag zawil/woody_rp:"$version" zawil/woody_rp:latest
+
+docker build -t zawil/woody_database:"$version" database
+docker tag zawil/woody_database:"$version" zawil/woody_database:latest
+
+docker build -t zawil/woody_front:"$version" front
+docker tag zawil/woody_front:"$version" zawil/woody_front:latest
+
+# avec le "set -e" du début, je suis assuré que rien ne sera pushé si un seul build ne c'est pas bien passé
+
+docker push zawil/woody_api:"$version"
+docker push zawil/woody_api:latest
+
+docker push zawil/woody_rp:"$version"
+docker push zawil/woody_rp:latest
+
+docker push zawil/woody_front:"$version"
+docker push zawil/woody_front:latest
+
+docker push zawil/woody_database:"$version"
+docker push zawil/woody_database:latest```
+```
 
 nous allons diviser le travail en plusieurs parties pour une meilleure organisation :
 
