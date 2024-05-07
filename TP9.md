@@ -44,7 +44,7 @@ nous allons diviser le travail en plusieurs parties pour une meilleure organisat
 ### a) Identification des limitations et ajustement du nombre de réplicas :
 
 1. **Observation des limitations :**
-   - Utilisation de la console web ou de la commande `time wget -r <votre_url>` pour évaluer les performances actuelles.
+   - Utilisation de la console web ou de la commande `time wget -r http://localhost:80/` pour évaluer les performances actuelles.
    - Identifier les ralentissements artificiels introduits dans chaque service.
 ![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/27c0de68-876e-4965-b40f-6105e9328f44)
 
@@ -55,7 +55,7 @@ nous allons diviser le travail en plusieurs parties pour une meilleure organisat
 
 #### Observation des Limitations :
 
-Pour observer les limitations actuelles, exécutez la commande `time wget -r <votre_url>` pour chaque service. Par exemple, pour l'API :
+Pour observer les limitations actuelles, exécutez la commande `time wget -r http://localhost:80/` pour chaque service. Par exemple, pour l'API :
 
 ```bash
 time wget -r http://localhost:80
