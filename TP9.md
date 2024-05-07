@@ -1,0 +1,84 @@
+nous avons commancer par cloner le repo prof
+```
+git clone https://github.com/xavier-dubruille/woodytoys.git
+```
+puis nous avons fait un ```docker-compose --build ``` suivit de ```./build_push.sh``` nous avons rencontré des problèmes d'authentifications
+
+nous allons diviser le travail en plusieurs parties pour une meilleure organisation :
+
+### a) Identification des limitations et ajustement du nombre de réplicas :
+
+1. **Observation des limitations :**
+   - Utilisation de la console web ou de la commande `time wget -r <votre_url>` pour évaluer les performances actuelles.
+   - Identifier les ralentissements artificiels introduits dans chaque service.
+
+2. **Augmentation des réplicas :**
+   - Modifier le fichier `docker-compose.yml` pour augmenter le nombre de réplicas.
+   - Observer l'impact sur les performances.
+
+#### Observation des Limitations :
+
+Pour observer les limitations actuelles, exécutez la commande `time wget -r <votre_url>` pour chaque service. Par exemple, pour l'API :
+
+```bash
+time wget -r http://localhost:80
+```
+
+![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/c5ee5b01-4c16-4ce0-8afc-e19b0b4a43ca)
+
+
+#### Augmentation des Réplicas :
+
+1. Modifier le fichier `docker-compose.yml` pour augmenter le nombre de réplicas dans chaque service. Par exemple, pour l'API, ajoutez :
+
+   ```yaml
+   api:
+     ...
+     deploy:
+       replicas: 3  # Augmentez le nombre de réplicas selon vos besoins
+   ```
+
+2. Redéployez le stack sans arrêter les services :
+
+   ```bash
+   docker stack deploy -c docker-compose.yml l2-5_stack
+   ```
+
+3. À l'aide de la console web ou de la commande `time wget -r`, évaluez à nouveau les performances.
+
+### b) Amélioration des performances avec Docker Swarm :
+
+En plus d'ajuster les réplicas, vous pouvez envisager d'autres améliorations, notamment :
+
+- **Healthchecks pour l'API :**
+  - Définissez des healthchecks dans le fichier `docker-compose.yml` pour surveiller l'état de l'API.
+  - Par exemple :
+
+    ```yaml
+    api:
+      ...
+      deploy:
+        replicas: 3
+        healthcheck:
+          test: ["CMD", "curl", "-f", "http://localhost:<port_api>/health"]
+          interval: 10s
+          timeout: 5s
+          retries: 3
+    ```
+
+- **Placement Constraint pour la base de données :**
+  - Utilisez des contraintes de placement pour contrôler où les services s'exécutent.
+  - Par exemple, pour limiter la base de données à un nœud spécifique :
+
+    ```yaml
+    db:
+      ...
+      deploy:
+        placement:
+          constraints:
+            - node.hostname == <nom_du_noeud>
+    ```
+
+Après avoir appliqué ces changements, évaluez à nouveau les performances et observez les améliorations.
+
+En suivant ces étapes, nous avons identifier les limitations, ajuster les réplicas et envisager des améliorations supplémentaires pour optimiser les performances de votre application sur Docker Swarm.
