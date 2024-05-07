@@ -60,7 +60,7 @@ En plus d'ajuster les réplicas, vous pouvez envisager d'autres améliorations, 
       deploy:
         replicas: 3
         healthcheck:
-          test: ["CMD", "curl", "-f", "http://localhost:<port_api>/health"]
+          test: ["CMD", "curl", "-f", "http://localhost:80/health"]
           interval: 10s
           timeout: 5s
           retries: 3
@@ -76,9 +76,11 @@ En plus d'ajuster les réplicas, vous pouvez envisager d'autres améliorations, 
       deploy:
         placement:
           constraints:
-            - node.hostname == <nom_du_noeud>
+            - node.hostname == zawill
     ```
 
 Après avoir appliqué ces changements, évaluez à nouveau les performances et observez les améliorations.
 
-En suivant ces étapes, nous avons identifier les limitations, ajuster les réplicas et envisager des améliorations supplémentaires pour optimiser les performances de votre application sur Docker Swarm.
+En suivant ces étapes proposé par [chatgpt](https://chatgpt.com/), nous avons identifier les limitations, ajuster les réplicas et envisager des améliorations supplémentaires pour optimiser les performances de votre application sur Docker Swarm. que nous rajouterons si tout marche bien à la fin.
+
+
