@@ -63,10 +63,9 @@ time wget -r http://localhost:80
 
 ![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/c5ee5b01-4c16-4ce0-8afc-e19b0b4a43ca)
 
+puis nous avons modifier le docker-compose.yml pour que les commandes soient compatibles avec ```stack```
 
-
-```
-  GNU nano 3.2                                                                             build_push.sh                                                                                        
+```                                                                                 
 version: "3.9"
 
 services:
@@ -95,10 +94,6 @@ services:
     depends_on:
       - front
       - api
-redis:
-    image: redis:latest
-    ports:
-      - "6379:6379"
 ```
 
 
