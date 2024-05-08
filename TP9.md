@@ -78,11 +78,18 @@ services:
       - MYSQL_DATABASE=woody
       - MYSQL_ROOT_PASSWORD=pass
 
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+    restart: always
+
   api:
     image: services_api
     restart: always
     depends_on:
       - db
+      - redis
 
   front:
     image: services_front
@@ -94,8 +101,10 @@ services:
     depends_on:
       - front
       - api
+
 ```
 
+![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/6bfeac5c-13d4-49bc-a12c-3a7cd01137dc)
 
 
 
