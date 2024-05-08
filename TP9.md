@@ -64,6 +64,46 @@ time wget -r http://localhost:80
 ![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/c5ee5b01-4c16-4ce0-8afc-e19b0b4a43ca)
 
 
+
+```
+  GNU nano 3.2                                                                             build_push.sh                                                                                        
+version: "3.9"
+
+services:
+  db:
+    image: mysql:latest
+    cap_add:
+      - SYS_NICE
+    restart: always
+    environment:
+      - MYSQL_DATABASE=woody
+      - MYSQL_ROOT_PASSWORD=pass
+
+  api:
+    image: services_api
+    restart: always
+    depends_on:
+      - db
+
+  front:
+    image: services_front
+
+  reverse:
+    image: services_reverse
+    ports:
+      - "80:8080"
+    depends_on:
+      - front
+      - api
+redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+```
+
+
+
+
 #### Augmentation des Réplicas :
 
 1. Modifier le fichier `docker-compose.yml` pour augmenter le nombre de réplicas dans chaque service. Par exemple, pour l'API, ajoutez :
