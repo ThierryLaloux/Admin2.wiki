@@ -1,4 +1,4 @@
-#Woodytoys sur swarm et mise en place du cache
+# Woodytoys sur swarm et mise en place du cache
 nous avons commancer par cloner le repo prof
 ```
 git clone https://github.com/xavier-dubruille/woodytoys.git
@@ -165,13 +165,9 @@ Après avoir appliqué ces changements, évaluez à nouveau les performances et 
 
 En suivant ces étapes proposé par [chatgpt](https://chatgpt.com/), nous avons identifier les limitations, ajuster les réplicas et envisager des améliorations supplémentaires pour optimiser les performances de votre application sur Docker Swarm. que nous rajouterons si tout marche bien à la fin.
 
-#CDN
+# CDN
 
-#DATABASE
-
-
-
-
+# DATABASE
 
  Un "bottleneck" signifie un goulot d'étranglement, c'est-à-dire un point dans un système où le débit ou la performance est limitée par une ressource spécifique. Dans le cas de votre application, la base de données est identifiée comme un bottleneck, ce qui signifie qu'elle ralentit potentiellement le fonctionnement global de l'application.
 
