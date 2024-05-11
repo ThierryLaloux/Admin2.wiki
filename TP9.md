@@ -1,3 +1,4 @@
+#Woodytoys sur swarm et mise en place du cache
 nous avons commancer par cloner le repo prof
 ```
 git clone https://github.com/xavier-dubruille/woodytoys.git
@@ -164,4 +165,20 @@ Après avoir appliqué ces changements, évaluez à nouveau les performances et 
 
 En suivant ces étapes proposé par [chatgpt](https://chatgpt.com/), nous avons identifier les limitations, ajuster les réplicas et envisager des améliorations supplémentaires pour optimiser les performances de votre application sur Docker Swarm. que nous rajouterons si tout marche bien à la fin.
 
+#CDN
 
+#DATABASE
+
+
+
+
+
+ Un "bottleneck" signifie un goulot d'étranglement, c'est-à-dire un point dans un système où le débit ou la performance est limitée par une ressource spécifique. Dans le cas de votre application, la base de données est identifiée comme un bottleneck, ce qui signifie qu'elle ralentit potentiellement le fonctionnement global de l'application.
+
+Pour résoudre ce problème, une solution possible serait d'implémenter la mise en cache des données. Cela consiste à stocker temporairement des données souvent utilisées dans une mémoire cache rapide, telle que Redis, afin de réduire le nombre de requêtes nécessaires à la base de données.
+
+Avantage : La mise en cache permet d'améliorer considérablement les performances en réduisant le temps de réponse des requêtes, ce qui peut accélérer l'ensemble de l'application.
+
+Inconvénient : Cependant, la mise en cache peut entraîner une complexité accrue de la gestion des données, ainsi que des problèmes de cohérence si les données en cache ne sont pas correctement synchronisées avec la base de données.
+
+Particularité : Une mise en cache efficace nécessite une analyse minutieuse des modèles d'accès aux données de l'application afin de déterminer quelles données doivent être mises en cache et pendant combien de temps.
