@@ -33,7 +33,16 @@ Après avoir effectué toutes ces modifications, nous avons de nouveau utilisé 
 ![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/2c792b0b-ffd2-4907-b781-8483cd96764a)   
 "Nous avons effectivement reçu une réponse du **dig** qui nous a renvoyé l'adresse IP attendue.
 
-# II- Deuxième Analyse.
+# II- Deuxième Analyse.  
+
+Après avoir configuré et mis en place notre serveur de messagerie, nous avons effectué un essai d'envoi d'un e-mail avec l'outil Thunderbird. Le courrier a été envoyé avec succès, mais nous avons rencontré des problèmes lors de la réponse à cet e-mail.    
+ 
+## Collecte des symptômes  
+du nous avons essayer de regarder les logs su container mailserver pour voir si on aurai une reponse face à ce probleme 
+
+
+
+
 
 
 
