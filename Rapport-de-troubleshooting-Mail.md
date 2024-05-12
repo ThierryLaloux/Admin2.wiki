@@ -13,4 +13,12 @@ Quel est le lien entre les symptômes et cette erreur?
 # Proposition de solution   
 • Que faire pour régler le problème?   
 • Comment valider que le problème est effectivement résolu? Donnez les commandes à utiliser et prouver
-que le bug est résolu en montrant l'output obtenu.   
+que le bug est résolu en montrant l'output obtenu.      
+
+
+
+# Collecte des symptômes    
+
+Ici, il était demandé de définir un enregistrement de ressource de type MX (Mail Exchange) et de l'ajouter à notre zone DNS. De plus, nous devons nous assurer de la présence d'un enregistrement A pour la machine qui joue le rôle de serveur mail, qui figure ci-bas.   
+```@               IN  MX  10  mail.l2-5.ephec-ti.be.
+mail            IN  A       54.37.12.148```    
