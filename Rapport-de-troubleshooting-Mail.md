@@ -1,4 +1,6 @@
-# I- Première Analyse   
+# I- Première Analyse  
+
+Nous avons rencontré des problèmes lors de l'ajout des enregistrements MX. 
  
 ## Collecte des symptômes    
 
