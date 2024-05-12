@@ -28,6 +28,10 @@ Une fois ajouté à notre zone DNS, il ressemblait à ceci :
 ![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/cfe4f4f1-07b6-4082-a9f6-d19d29dd10ec)  
 
 Pour tester que tout fonctionne, nous avons effectué une commande DIG sur notre domaine. Voici la commande exacte utilisée :  
-```dig mail.l2-5.ephec-ti.be``` 
+```dig mail.l2-5.ephec-ti.be```   
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/c7136ca0-c837-4b1b-ac6d-96041396557b)  
+
+
+
 
  
