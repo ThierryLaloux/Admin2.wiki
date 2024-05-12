@@ -24,4 +24,7 @@ Ici, il était demandé de définir un enregistrement de ressource de type MX  e
 @               IN  MX  10  mail.l2-5.ephec-ti.be.     
 mail            IN  A       54.37.12.148
  ```  
+Une fois ajouté à notre zone DNS, il ressemblait à ceci :  
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/cfe4f4f1-07b6-4082-a9f6-d19d29dd10ec)
+
  
