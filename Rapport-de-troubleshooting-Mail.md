@@ -20,6 +20,6 @@ que le bug est résolu en montrant l'output obtenu.
 # Collecte des symptômes    
 
 Ici, il était demandé de définir un enregistrement de ressource de type MX  et de l'ajouter à notre zone DNS et également envoyer cette information au professeur afin qu'il puisse configurer le PTR  au niveau du fournisseur du VPS. De plus, nous devons nous assurer de la présence d'un enregistrement A pour la machine qui joue le rôle de serveur mail, qui figure ci-dessous.     
-```@               IN  MX  10  mail.l2-5.ephec-ti.be.
-mail               IN  A       54.37.12.148```     
+```@               IN  MX  10  mail.l2-5.ephec-ti.be.  
+mail               IN  A       54.37.12.148```       
  
