@@ -33,6 +33,8 @@ Après avoir effectué toutes ces modifications, nous avons de nouveau utilisé 
 ![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/2c792b0b-ffd2-4907-b781-8483cd96764a)   
 "Nous avons effectivement reçu une réponse du **dig** qui nous a renvoyé l'adresse IP attendue.
 
+# II- Deuxième Analyse.
+
 
 
 
