@@ -1,6 +1,6 @@
 # I- Première Analyse  
 
-Nous avons rencontré des problèmes lors de l'ajout des enregistrements MX dans notre fichier config de pour la zone DNS. 
+Nous avons rencontré des problèmes lors de l'ajout des enregistrements MX dans notre fichier config de pour la zone DNS. Salut
  
 ## Collecte des symptômes    
 
