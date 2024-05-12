@@ -30,6 +30,14 @@ Une fois ajouté à notre zone DNS, il ressemblait à ceci :
 Pour tester que tout fonctionne, nous avons effectué une commande DIG sur notre domaine. Voici la commande exacte utilisée :  
 ```dig mail.l2-5.ephec-ti.be```   
 ![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/c7136ca0-c837-4b1b-ac6d-96041396557b)  
+comme retour, nous nous attendions à ce que cette commande nous renvoie notre adresse IP. Dans ce cas, en retournant à la configuration de la zone DNS, nous avons réalisé que le problème venait du numéro Serial.  
+avant nous avons ceci: 
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/f2ca0e6f-d1e1-4098-8639-77546b7424fb)   
+Dans ce cas, après avoir apporté des modifications, voici ce que nous avons obtenu :  
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/d199f56e-3916-49f0-979a-3366fa6405ad)
+
+
+
 
 
 
