@@ -30,7 +30,7 @@ Dans ce cas, après avoir apporté des modifications, voici ce que nous avons ob
 
 **Vérification**    
 Après avoir effectué toutes ces modifications, nous avons de nouveau utilisé la commande dig pour vérifier, et voici le résultat que nous avons obtenu :  
-![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/2c792b0b-ffd2-4907-b781-8483cd96764a)   
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/2f5d1728-2df1-47ff-9100-369aedbcf14f)  
 "Nous avons effectivement reçu une réponse du **dig** qui nous a renvoyé l'adresse IP attendue.
 
 # II- Deuxième Analyse.  
