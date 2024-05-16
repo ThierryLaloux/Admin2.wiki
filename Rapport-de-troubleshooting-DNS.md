@@ -19,7 +19,8 @@ Nous avons donc conclu que notre problème est dû à l'absence de Bind9, puisqu
 
 
 ## Proposition de solution
-Nous avons lancé Bind9 mais nous avons rencontré un conflit avec les ports, car Bind9 utilise le port UDP 53 pour fonctionner. Nous avons donc effectué une vérification des ports.  
+Nous avons lancé Bind9 mais nous avons rencontré un conflit avec les ports, car Bind9 utilise le port UDP 53 pour fonctionner. Nous avons donc effectué une vérification des ports.
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/03dc38ac-b9c4-4856-97ae-9ab6179fb543)  
 
 
 **Vérification**    
