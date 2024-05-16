@@ -1,3 +1,13 @@
+ojectifs:
+- Publier une image Docker sur dockerHub
+- Mise en place de Swarm
+- DNS Round robin
+
+# Introduction
+
+Docker Swarm est un outil d'orchestration de conteneurs qui simplifie la gestion et le dimensionnement de l'infrastructure Docker. Il crée un groupe (cluster) d'hôtes Docker fonctionnant en mode Swarm pour assurer une haute disponibilité. Certains de ces hôtes, appelés "node", agissent en tant que "manager" pour gérer le Swarm/cluster, tandis que d'autres agissent uniquement en tant que "workers". Cette configuration offre une résilience accrue et permet l'application de mises à jour incrémentielles sans temps d'arrêt, ce qui est essentiel pour les environnements de production.
+
+
 ##  Construire votre image docker  
 
 Construction d'une image et spécification de la version associée. **web2:1.25**     
