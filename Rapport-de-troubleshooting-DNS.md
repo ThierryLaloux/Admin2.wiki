@@ -20,7 +20,10 @@ Nous avons donc conclu que notre problème est dû à l'absence de Bind9, puisqu
 
 ## Proposition de solution
 Nous avons lancé Bind9 mais nous avons rencontré un conflit avec les ports, car Bind9 utilise le port UDP 53 pour fonctionner. Nous avons donc effectué une vérification des ports.
-![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/03dc38ac-b9c4-4856-97ae-9ab6179fb543)  
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/03dc38ac-b9c4-4856-97ae-9ab6179fb543) 
+On se rend compte que le port 53 est déjà occupé par un autre service, qui est notre DNS. Par conséquent, nous avons jugé approprié de changer le numéro de port de Bind9.  
+Donc, nous sommes allés dans le fichier de configuration named.conf et avons ajouté une option pour charger le port d'écoute par défaut de Bind9, auquel nous avons attribué un nouveau port.   
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/c3487c62-fe27-475a-a32f-b69235cae4f4)
 
 
 **Vérification**    
