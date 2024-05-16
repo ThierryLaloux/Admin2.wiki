@@ -6,8 +6,7 @@ Nous avons rencontré un problème avec l'un de nos VPS lors de la réalisation 
 ## Collecte des symptômes    
 
 Tout d'abord, nous avons effectué cette commande ```dig ns.l2-5.ephec-ti.be``` pour voir si notre zone fonctionnait, et nous avons eu ceci comme réponse.     
- 
- ![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/97ab0bb3-1e2c-4dd4-a0e6-1565a1882c42)     
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/97ab0bb3-1e2c-4dd4-a0e6-1565a1882c42)     
 Nous avons également fait un  ```docker ps``` pour voir si notre conteneur tournait toujours.  
 ![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/a4c4b922-3b59-4c39-bc5f-a8dbb16bbf76)  
 Ensuite, nous avons regardé le statut de Bind9. 
