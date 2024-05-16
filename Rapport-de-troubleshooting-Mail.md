@@ -8,6 +8,7 @@ Nous avons rencontré un problème avec l'un de nos VPS lors de la réalisation 
 Tout d'abord, nous avons effectué cette commande ```dig ns.l2-5.ephec-ti.be``` pour voir si notre zone fonctionnait, et nous avons eu ceci comme réponse.     
  
  ![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/97ab0bb3-1e2c-4dd4-a0e6-1565a1882c42)     
+Nous avons également fait un  ```docker ps``` pour voir si notre conteneur tournait toujours.        
 
 ## Description du problème    
 
