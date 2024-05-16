@@ -2,15 +2,13 @@
 
 Nous avons rencontré un problème avec l'un de nos VPS lors de la réalisation du TP 8. Nous avons dû désactiver notre pare-feu pour pouvoir le faire rejoindre le swarm. Une fois cela fait, nous avons réactivé notre pare-feu sans exclure notre port de connexion. Une fois notre VPS récupéré, nous n'avions plus accès à notre service DNS : toutes les requêtes vers le DNS ne nous renvoyaient rien.  
 
-Nous avons rencontré des problèmes lors de l'ajout des enregistrements MX dans notre fichier config de pour la zone DNS.
  
 ## Collecte des symptômes    
 
-Ici, il était demandé de définir un enregistrement de ressource de type MX  et de l'ajouter à notre zone DNS et également envoyer cette information au professeur afin qu'il puisse configurer le PTR  au niveau du fournisseur du VPS. De plus, nous devons nous assurer de la présence d'un enregistrement A pour la machine qui joue le rôle de serveur mail, qui figure ci-dessous.     
-``` 
-@               IN  MX  10  mail.l2-5.ephec-ti.be.     
-mail            IN  A       54.37.12.148
- ```  
+Tout d'abord, nous avons effectué cette commande ```dig ns.l2-5.ephec-ti.be``` pour voir si notre zone fonctionnait, et nous avons eu ceci comme réponse.     
+ 
+  
+  
 Une fois ajouté à notre zone DNS, il ressemblait à ceci :  
 ![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/cfe4f4f1-07b6-4082-a9f6-d19d29dd10ec)   
 
