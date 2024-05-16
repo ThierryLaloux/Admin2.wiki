@@ -14,12 +14,12 @@ ojectifs:
 
 Docker Swarm est un outil d'orchestration de conteneurs qui simplifie la gestion et le dimensionnement de l'infrastructure Docker. Il crée un groupe (cluster) d'hôtes Docker fonctionnant en mode Swarm pour assurer une haute disponibilité. Certains de ces hôtes, appelés "node", agissent en tant que "manager" pour gérer le Swarm/cluster, tandis que d'autres agissent uniquement en tant que "workers". Cette configuration offre une résilience accrue et permet l'application de mises à jour incrémentielles sans temps d'arrêt, ce qui est essentiel pour les environnements de production.
 
-# Publier une image Docker sur dockerHub
+# 1. Publier une image Docker sur dockerHub
 DockerHub est une plateforme en ligne où vous pouvez stocker, partager et gérer des conteneurs Docker. C'est comme une bibliothèque numérique pour les conteneurs, où vous pouvez trouver des conteneurs pré-construits prêts à être utilisés dans vos projets, ainsi que publier vos propres conteneurs pour les reutiliser ou que d'autres personnes puissent les utiliser.
 
-##  Construire votre image docker  
+##  1.1. Construire votre image docker  
 procédons par étape: 
-### 1- Écrire un Dockerfile :
+### 1.1.a. Écrire un Dockerfile :
 C'est un fichier texte nommé "Dockerfile" qui contient les instructions pour construire votre image. Vous y spécifiez les dépendances, les commandes à exécuter, etc. il est très important de spécifier une image de base à partir de laquelle construire la vôtre (web2:1.25), puis ajoutez les étapes nécessaires pour configurer votre environnement.
 
 ```
@@ -28,7 +28,7 @@ FROM nginx:1.25.4
 COPY ./index.html /usr/share/nginx/html/
 ```
 
-### 2. Construire l'image :
+### 1.1.b Construire l'image :
  Utilisez la commande ```docker build -t nom_image:tag``` . (Le point à la fin indique que le Dockerfile se trouve dans le répertoire actuel).
 
 Docker téléchargera et installera les dépendances nécessaires, puis exécutera chaque instruction dans votre Dockerfile pour construire l'image.
@@ -37,7 +37,7 @@ Vérification : ```docker images```
     
 Créez un fichier Dockerfile puis ajoutez ceci 
 
-## Publication de l'image sur dockerhub
+## 1.2. Publication de l'image sur dockerhub
 nous avons effectué la Publication de notre image à l'aide de la commande suivante :
  ```docker build -t votre_user_sur_docker_hub/image_name:version .```
 
