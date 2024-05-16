@@ -10,3 +10,7 @@ Dans ce wiki nous documenterons nos différentes séances de tps du cours d'admi
 - [TP9 : High Throughput on Woodytoys](https://epheclln.github.io/admin-II/tps/TP9.html)
 - [TP10 : High Scalability on Woodytoys](https://epheclln.github.io/admin-II/tps/TP10.html)
 
+Ci dessous les documents liés au Tp tel que: 
+- [Analyse de sécurité de toute l'infrastructure](https://epheclln.github.io/admin-II/th%C3%A9orie/4.1.%20Analyse%20de%20s%C3%A9curit%C3%A9.html)
+- [Rapport de Troubleshooting](https://moodle.ephec.be/mod/page/view.php?id=481228) 
+
