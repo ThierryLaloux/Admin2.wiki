@@ -1,4 +1,6 @@
-# I- Première Analyse  
+# contexte    
+
+Nous avons rencontré un problème avec l'un de nos VPS lors de la réalisation du TP 8. Nous avons dû désactiver notre pare-feu pour pouvoir le faire rejoindre le swarm. Une fois cela fait, nous avons réactivé notre pare-feu sans exclure notre port de connexion. Une fois notre VPS récupéré, nous n'avions plus accès à notre service DNS : toutes les requêtes vers le DNS ne nous renvoyaient rien.  
 
 Nous avons rencontré des problèmes lors de l'ajout des enregistrements MX dans notre fichier config de pour la zone DNS.
  
