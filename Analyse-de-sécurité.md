@@ -28,8 +28,7 @@ Vu que le serveur VPS va hébergé tous les logiciels et les données nécessair
 Le schéma ci-dessous est une représentation logique de notre système:
 
 
-![schéma infrastructure Domain l2-5  ]
-(https://cdn.discordapp.com/attachments/1194961095727796255/1233422859775508621/20240426_162044.jpg?ex=662d0a0d&is=662bb88d&hm=83a6607e52ca13f90c80dce5144327bd2752cc159aa226def11c465791cf98fe&)
+![schéma infrastructure Domain l2-5  ](https://cdn.discordapp.com/attachments/1194961095727796255/1233422859775508621/20240426_162044.jpg?ex=662d0a0d&is=662bb88d&hm=83a6607e52ca13f90c80dce5144327bd2752cc159aa226def11c465791cf98fe&)
 
 ## II- Vulnérabilités et Menaces
 
