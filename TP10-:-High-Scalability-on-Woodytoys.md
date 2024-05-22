@@ -298,7 +298,7 @@ channel.basic_publish(exchange='',
                       body='Hello World!')
 print(" [x] Sent 'Hello World!'")
 connection.close()
-receive.py :
+```
 
 ```
 #!/usr/bin/env python
@@ -325,15 +325,13 @@ channel.start_consuming()
 3. Ajouter les dépendances nécessaires
 Créez un fichier requirements.txt pour les dépendances Python :
 
-```
 pika
 4. Dockeriser les scripts
 Créez un Dockerfile pour les scripts d'envoi et de réception de messages.
 
 Dockerfile pour le service RabbitMQ client (par exemple, dans un dossier rabbitmq-client) :
 
-dockerfile
-Copy code
+```
 FROM python:3.8-slim
 
 WORKDIR /app
