@@ -1,17 +1,32 @@
-It looks like the `requirements.txt` file is not in the expected location during the Docker build process. To resolve this, make sure to copy the `requirements.txt` file to the appropriate location in the Dockerfile.
+Let's ensure all Dockerfiles are correctly updated and aligned with the expected structure and requirements.
 
-Here are the corrected Dockerfiles for each service to ensure that the `requirements.txt` file is correctly copied and used during the build process.
-
-### Corrected Dockerfiles
+### Updated Dockerfiles
 
 #### `api/Dockerfile`
 ```Dockerfile
-FROM python:3.9-slim
-WORKDIR /app
-COPY requirements.txt /app/requirements.txt
-RUN pip install -r /app/requirements.txt
-COPY . /app
-CMD ["python", "main.py"]
+FROM python:3.12.3-bookworm
+
+RUN pip install -U \
+    pip \
+    setuptools \
+    wheel
+
+WORKDIR /project
+
+# Create a group and user and set it
+# RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+# RUN chown appuser /project
+# USER appuser
+
+COPY requirements.txt ./
+RUN pip install -r requirements.txt --no-cache-dir
+
+COPY . .
+
+ARG GIT_HASH
+ENV GIT_HASH=${GIT_HASH:-dev}
+
+CMD [ "python", "main.py" ]
 ```
 
 #### `products/Dockerfile`
@@ -34,12 +49,12 @@ COPY . /worker
 CMD ["python", "worker.py"]
 ```
 
-### Ensure `requirements.txt` Exists
-Ensure that the `requirements.txt` files exist in the correct directories (`api`, `products`, `worker`) and contain the required dependencies.
+### Ensure `requirements.txt` Files Exist
 
-### Example `requirements.txt` for API
+Make sure each service directory contains a `requirements.txt` file with the necessary dependencies.
+
 **`api/requirements.txt`**
-```
+```text
 flask
 flask-cors
 mysql-connector-python
@@ -47,19 +62,18 @@ redis
 pika
 ```
 
-### Example `requirements.txt` for Products
 **`products/requirements.txt`**
-```
+```text
 Flask==2.0.1
 ```
 
-### Example `requirements.txt` for Worker
 **`worker/requirements.txt`**
-```
+```text
 pika
 ```
 
-### Adapted Build and Push Script
+### Updated Build and Push Script
+
 Update the build and push script to build the images and push them to the registry.
 
 **`build_push.sh`**
@@ -110,6 +124,7 @@ docker push zawil/woody_database:latest
 ```
 
 ### Execute the Script and Deploy
+
 1. **Make the Script Executable:**
    ```sh
    chmod +x build_push.sh
@@ -128,6 +143,7 @@ docker push zawil/woody_database:latest
    ```
 
 ### Testing the Application
+
 **Test the `products` Microservice:**
 Open a web browser and navigate to `http://woody.l2-5.ephec-ti.be/api/products` to ensure the `products` microservice is working correctly.
 
