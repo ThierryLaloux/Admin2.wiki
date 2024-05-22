@@ -189,7 +189,9 @@ Un CDN (Content Delivery Network) est un réseau de serveurs répartis géograph
 
 ### Mise en place du CDN avec Gcore
 
-Nous avons créé un compte sur Gcore et suivi les étapes pour configurer un CDN. Nous avons ensuite adapté notre code HTML pour utiliser les URLs du CDN.
+Nous avons créé un compte sur Gcore et suivi les étapes pour configurer un CDN. Nous avons ensuite adapté notre code HTML pour utiliser les URLs du CDN.  
+
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/600092cf-f9a2-4bd4-b670-bcaaf98d4811)
 
 ### Évaluation de l'impact du CDN
 
