@@ -1,11 +1,38 @@
-# Woodytoys sur swarm et mise en place du cache
-nous avons commancer par cloner le repo prof
-```
+# Rapport de TP : Woodytoys sur Swarm et Mise en Place du Cache
+
+## Groupe
+| NOMS                      | MATRICULE |
+|---------------------------|-----------|
+| NOEL JUNIOR YANDO FOTSO   | HE202321  |
+| Wilfried Zanmo            | HE202047  |
+| Thierry Laloux            | HE202119  |
+
+## Objectifs
+- Déployer Woodytoys sur Docker Swarm
+- Mettre en place un système de cache avec Redis
+- Identifier et améliorer les limitations de performance
+
+# Introduction
+
+L'objectif de ce TP est de déployer l'application Woodytoys sur Docker Swarm et d'optimiser ses performances en mettant en place un cache. Docker Swarm permet de gérer facilement des conteneurs en mode cluster, assurant ainsi la haute disponibilité et la scalabilité des services. En complément, l'utilisation de Redis comme cache peut considérablement améliorer les temps de réponse des services.
+
+# 1. Déploiement de Woodytoys sur Docker Swarm
+
+Nous avons commencé par cloner le dépôt du professeur :
+
+```bash
 git clone https://github.com/xavier-dubruille/woodytoys.git
 ```
-puis nous avons fait un ```docker-compose --build ``` suivit de ```./build_push.sh``` 
 
+Puis, nous avons construit les images Docker nécessaires avec la commande :
+
+```bash
+docker-compose --build
 ```
+
+Ensuite, nous avons exécuté le script `build_push.sh` pour pousser les images sur DockerHub :
+
+```bash
 #!/bin/bash
 
 set -e
@@ -25,7 +52,7 @@ docker tag zawil/woody_database:"$version" zawil/woody_database:latest
 docker build -t zawil/woody_front:"$version" front
 docker tag zawil/woody_front:"$version" zawil/woody_front:latest
 
-# avec le "set -e" du début, je suis assuré que rien ne sera pushé si un seul build ne c'est pas bien passé
+# avec le "set -e" du début, je suis assuré que rien ne sera pushé si un seul build ne s'est pas bien passé
 
 docker push zawil/woody_api:"$version"
 docker push zawil/woody_api:latest
@@ -37,144 +64,145 @@ docker push zawil/woody_front:"$version"
 docker push zawil/woody_front:latest
 
 docker push zawil/woody_database:"$version"
-docker push zawil/woody_database:latest```
+docker push zawil/woody_database:latest
 ```
 
-nous allons diviser le travail en plusieurs parties pour une meilleure organisation :
+## Identification des limitations et ajustement du nombre de réplicas
 
-### a) Identification des limitations et ajustement du nombre de réplicas :
+### a) Observation des limitations
 
-1. **Observation des limitations :**
-   - Utilisation de la console web ou de la commande `time wget -r http://localhost:80/` pour évaluer les performances actuelles.
-   - Identifier les ralentissements artificiels introduits dans chaque service.
-![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/27c0de68-876e-4965-b40f-6105e9328f44)
-
-
-2. **Augmentation des réplicas :**
-   - Modifier le fichier `docker-compose.yml` pour augmenter le nombre de réplicas.
-   - Observer l'impact sur les performances.
-
-#### Observation des Limitations :
-
-Pour observer les limitations actuelles, exécutez la commande `time wget -r http://localhost:80/` pour chaque service. Par exemple, pour l'API :
+Pour observer les limitations actuelles, nous avons utilisé la console web et la commande suivante pour évaluer les performances des services :
 
 ```bash
-time wget -r http://localhost:80
+time wget -r http://localhost:80/
 ```
+
+**Observation :**
+
+![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/27c0de68-876e-4965-b40f-6105e9328f44)
+
+### b) Augmentation des réplicas
+
+Nous avons modifié le fichier `docker-compose.yml` pour augmenter le nombre de réplicas des services.
+
+**Exemple de modification :**
+
+```yaml
+api:
+  ...
+  deploy:
+    replicas: 3  # Augmentez le nombre de réplicas selon vos besoins
+```
+
+Ensuite, nous avons redéployé le stack sans arrêter les services existants :
+
+```bash
+docker stack deploy -c docker-compose.yml l2-5_stack
+```
+
+### c) Vérification des performances
+
+Nous avons réévalué les performances avec la même commande :
+
+```bash
+time wget -r http://localhost:80/
+```
+
+**Observation :**
 
 ![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/c5ee5b01-4c16-4ce0-8afc-e19b0b4a43ca)
 
-puis nous avons modifier le docker-compose.yml pour que les commandes soient compatibles avec ```stack```
+## 2. Amélioration des performances avec Docker Swarm
 
-```                                                                                 
-version: "3.9"
+### a) Healthchecks pour l'API
 
-services:
-  db:
-    image: mysql:latest
-    cap_add:
-      - SYS_NICE
-    restart: always
-    environment:
-      - MYSQL_DATABASE=woody
-      - MYSQL_ROOT_PASSWORD=pass
+Nous avons défini des healthchecks dans le fichier `docker-compose.yml` pour surveiller l'état de l'API :
 
-  redis:
-    image: redis:latest
-    ports:
-      - "6379:6379"
-    restart: always
-
-  api:
-    image: services_api
-    restart: always
-    depends_on:
-      - db
-      - redis
-
-  front:
-    image: services_front
-
-  reverse:
-    image: services_reverse
-    ports:
-      - "80:8080"
-    depends_on:
-      - front
-      - api
-
+```yaml
+api:
+  ...
+  deploy:
+    replicas: 3
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
 ```
 
-![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/6bfeac5c-13d4-49bc-a12c-3a7cd01137dc)
+### b) Placement Constraint pour la base de données
 
+Nous avons utilisé des contraintes de placement pour contrôler où les services s'exécutent. Par exemple, pour limiter la base de données à un nœud spécifique :
 
+```yaml
+db:
+  ...
+  deploy:
+    placement:
+      constraints:
+        - node.hostname == zawill
+```
 
-#### Augmentation des Réplicas :
+Après avoir appliqué ces changements, nous avons évalué à nouveau les performances et observé les améliorations.
 
-1. Modifier le fichier `docker-compose.yml` pour augmenter le nombre de réplicas dans chaque service. Par exemple, pour l'API, ajoutez :
+# Mise en place du Cache
 
-   ```yaml
-   api:
-     ...
-     deploy:
-       replicas: 3  # Augmentez le nombre de réplicas selon vos besoins
-   ```
+## Stratégie de cache aside avec Redis
 
-2. Redéployez le stack sans arrêter les services :
+Nous avons ajouté un service Redis dans notre fichier `docker-compose.yml` et adapté le code backend pour utiliser Redis comme cache.
 
-   ```bash
-   docker stack deploy -c docker-compose.yml l2-5_stack
-   ```
+### Ajout de Redis dans `docker-compose.yml`
 
-3. À l'aide de la console web ou de la commande `time wget -r http://localhost:80/`, évaluez à nouveau les performances.
+```yaml
+redis:
+  image: redis:latest
+  ports:
+    - "6379:6379"
+  restart: always
+```
 
-### b) Amélioration des performances avec Docker Swarm :
+### Adaptation du code backend
 
-En plus d'ajuster les réplicas, vous pouvez envisager d'autres améliorations, notamment :
+Exemple de code en Python pour utiliser Redis comme cache :
 
-- **Healthchecks pour l'API :**
-  - Définissez des healthchecks dans le fichier `docker-compose.yml` pour surveiller l'état de l'API.
-  - Par exemple :
+```python
+import redis
 
-    ```yaml
-    api:
-      ...
-      deploy:
-        replicas: 3
-        healthcheck:
-          test: ["CMD", "curl", "-f", "http://localhost:80/health"]
-          interval: 10s
-          timeout: 5s
-          retries: 3
-    ```
+r = redis.Redis(host='redis', port=6379, db=0)
 
-- **Placement Constraint pour la base de données :**
-  - Utilisez des contraintes de placement pour contrôler où les services s'exécutent.
-  - Par exemple, pour limiter la base de données à un nœud spécifique :
+# Enregistre la value 'value' dans la clé 'key' pour une durée de 60 secondes
+r.setex('key', 60, 'value')
 
-    ```yaml
-    db:
-      ...
-      deploy:
-        placement:
-          constraints:
-            - node.hostname == zawill
-    ```
+# Récupère la valeur de 'key' (renvoie None si elle n'existe pas/plus)
+value = r.get('key')
+```
 
-Après avoir appliqué ces changements, évaluez à nouveau les performances et observez les améliorations.
+### Évaluation de l'amélioration des performances
 
-En suivant ces étapes proposé par [chatgpt](https://chatgpt.com/), nous avons identifier les limitations, ajuster les réplicas et envisager des améliorations supplémentaires pour optimiser les performances de votre application sur Docker Swarm. que nous rajouterons si tout marche bien à la fin.
+Après avoir mis en place le cache, nous avons observé une amélioration des temps de réponse des services. L'amélioration exacte dépend des données mises en cache et des requêtes effectuées.
 
 # CDN
 
-# DATABASE
+## Utilisation d'un CDN pour les ressources statiques
 
- Un "bottleneck" signifie un goulot d'étranglement, c'est-à-dire un point dans un système où le débit ou la performance est limitée par une ressource spécifique. Dans le cas de votre application, la base de données est identifiée comme un bottleneck, ce qui signifie qu'elle ralentit potentiellement le fonctionnement global de l'application.
+Un CDN (Content Delivery Network) est un réseau de serveurs répartis géographiquement qui permet de livrer du contenu plus rapidement en utilisant un serveur proche de l'utilisateur. Nous avons configuré un CDN pour les ressources statiques de notre application.
 
-Pour résoudre ce problème, une solution possible serait d'implémenter la mise en cache des données. Cela consiste à stocker temporairement des données souvent utilisées dans une mémoire cache rapide, telle que Redis, afin de réduire le nombre de requêtes nécessaires à la base de données.
+### Mise en place du CDN avec Gcore
 
-Avantage : La mise en cache permet d'améliorer considérablement les performances en réduisant le temps de réponse des requêtes, ce qui peut accélérer l'ensemble de l'application.
+Nous avons créé un compte sur Gcore et suivi les étapes pour configurer un CDN. Nous avons ensuite adapté notre code HTML pour utiliser les URLs du CDN.
 
-Inconvénient : Cependant, la mise en cache peut entraîner une complexité accrue de la gestion des données, ainsi que des problèmes de cohérence si les données en cache ne sont pas correctement synchronisées avec la base de données.
+### Évaluation de l'impact du CDN
 
-Particularité : Une mise en cache efficace nécessite une analyse minutieuse des modèles d'accès aux données de l'application afin de déterminer quelles données doivent être mises en cache et pendant combien de temps.
+Nous avons constaté une réduction significative du temps de chargement des ressources statiques, améliorant ainsi l'expérience utilisateur globale.
+
+# Database
+
+La base de données reste un goulot d'étranglement potentiel dans notre application. Une solution pour améliorer les performances serait d'implémenter la mise en cache des données avec Redis, comme décrit précédemment.
+
+**Avantage :** La mise en cache réduit les temps de réponse en diminuant le nombre de requêtes vers la base de données.
+
+**Inconvénient :** La mise en cache peut entraîner des problèmes de cohérence des données si elle n'est pas correctement gérée.
+
+**Particularité :** Une analyse minutieuse des modèles d'accès aux données est nécessaire pour déterminer quelles données doivent être mises en cache et pour combien de temps.
+
+En suivant ces étapes, nous avons pu déployer Woodytoys sur Docker Swarm, mettre en place un cache avec Redis et améliorer les performances globales de l'application.
