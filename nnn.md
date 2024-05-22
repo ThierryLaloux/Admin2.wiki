@@ -7,3 +7,13 @@
 ![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/527f6139-0c1d-480e-9063-20dd1efba01b)
 
 ![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/03dc38ac-b9c4-4856-97ae-9ab6179fb543)
+
+
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/cc578e3a-c548-4acb-be48-9fa525c9cb5f)
+
+
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/600092cf-f9a2-4bd4-b670-bcaaf98d4811)
+
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/1ae1b7e4-9094-403b-ab2a-4688ab1151b7)
+
+
