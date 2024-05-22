@@ -1,4 +1,4 @@
-```version: "3.9"
+version: "3.9"
 
 services:
   db:
@@ -38,7 +38,7 @@ services:
       restart_policy:
         condition: on-failure
     ports:
-      - '80:80'
+      - '8081:80' # Changed to avoid conflict
     networks:
       - woodynet
 
@@ -49,7 +49,7 @@ services:
       restart_policy:
         condition: on-failure
     ports:
-      - '80:8080'
+      - '80:80'
     networks:
       - woodynet
 
@@ -99,4 +99,3 @@ services:
 networks:
   woodynet:
     driver: overlay
-```
