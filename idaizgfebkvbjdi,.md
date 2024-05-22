@@ -1,4 +1,4 @@
-version: "3.9"
+```version: "3.9"
 
 services:
   db:
@@ -99,3 +99,4 @@ services:
 networks:
   woodynet:
     driver: overlay
+```
