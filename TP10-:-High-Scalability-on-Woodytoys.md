@@ -198,7 +198,7 @@ Voici comment on a fait:
 1. Ajouter RabbitMQ à docker-compose.yml
 Ajoutez le service RabbitMQ à votre fichier docker-compose.yml :
 
-yaml
+```#yaml
 Copy code
 version: '3.9'
 
@@ -277,10 +277,11 @@ services:
       - front
       - redis
       - rabbitmq
+```
 2. Créer les scripts Python pour RabbitMQ
 Créez deux fichiers Python : send.py pour envoyer des messages et receive.py pour recevoir des messages.
 
-send.py :
+```#send.py :
 
 python
 Copy code
@@ -299,8 +300,7 @@ print(" [x] Sent 'Hello World!'")
 connection.close()
 receive.py :
 
-python
-Copy code
+```
 #!/usr/bin/env python
 import pika
 import os
@@ -320,10 +320,12 @@ channel.basic_consume(queue='hello',
 
 print(' [*] Waiting for messages. To exit press CTRL+C')
 channel.start_consuming()
+```
+
 3. Ajouter les dépendances nécessaires
 Créez un fichier requirements.txt pour les dépendances Python :
 
-Copy code
+```
 pika
 4. Dockeriser les scripts
 Créez un Dockerfile pour les scripts d'envoi et de réception de messages.
@@ -342,22 +344,24 @@ RUN pip install -r requirements.txt
 COPY . .
 
 CMD ["python", "receive.py"]
+```
+
 5. Ajouter le service RabbitMQ client à docker-compose.yml
 Ajoutez le service RabbitMQ client à votre fichier docker-compose.yml :
 
-yaml
-Copy code
+```
   rabbitmq-client:
     build:
       context: ./rabbitmq-client
     depends_on:
       - rabbitmq
+```
 6. Exécuter Docker Compose
 Lancez tous les services avec Docker Compose :
 
-bash
-Copy code
+```
 docker-compose up --build
+```
 7. Tester l'envoi et la réception de messages
 Envoyer un message :
 Ouvrez un terminal dans le conteneur du client RabbitMQ et exécutez send.py :
