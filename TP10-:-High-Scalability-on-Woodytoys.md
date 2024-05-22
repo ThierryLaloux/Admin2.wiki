@@ -22,18 +22,66 @@ La haute scalabilité est la capacité d’un système à s’adapter à une aug
 
 Pour rendre notre application scalable, nous l'avons divisée en microservices. Les microservices étant découplés et indépendants, il est possible de les scaler individuellement en fonction de leur charge respective. Cela permet d’allouer des ressources de manière plus précise et efficace aux services les plus sollicités.
 
+Service d'authentification : pour les endpoints relatifs aux utilisateurs (/api/users/*).
+Service des produits : pour les endpoints relatifs aux produits (/api/products/*).
+Service des commandes : pour les endpoints relatifs aux commandes (/api/orders/*).
+
+ créer une application Flask séparée.
+```
+# auth_service.py
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route('/api/users/<user_id>', methods=['GET'])
+def get_user(user_id):
+    # Logique pour obtenir les informations de l'utilisateur
+    return jsonify({'user_id': user_id, 'name': 'John Doe'})
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=8082)
+```
+
+ Dockerfile pour chaque service:
+
+```# Dockerfile for auth-service
+FROM python:3.8-slim
+
+WORKDIR /app
+
+COPY requirements.txt requirements.txt
+RUN pip install -r requirements.txt
+
+COPY . .
+
+CMD ["python", "auth_service.py"]
+```
+
+
+
 ### Exemple de configuration Nginx
 
 Pour que Nginx redirige vers le bon service en fonction du endpoint demandé, nous avons adapté la configuration suivante :
 
-```nginx
+```
+# nginx.conf
 server {
     listen 80;
     server_name api.example.com;
 
     # Redirection des endpoints /api/users/* vers le service d'authentification
-    location ^~ /api/users/(.*) {
-        proxy_pass http://auth-service:8082/$1;
+    location ^~ /api/users/ {
+        proxy_pass http://auth-service:8082;
+    }
+
+    # Redirection des endpoints /api/products/* vers le service des produits
+    location ^~ /api/products/ {
+        proxy_pass http://product-service:8083;
+    }
+
+    # Redirection des endpoints /api/orders/* vers le service des commandes
+    location ^~ /api/orders/ {
+        proxy_pass http://order-service:8084;
     }
 
     # Configuration par défaut pour les autres requêtes
@@ -42,6 +90,7 @@ server {
         index index.html index.htm;
     }
 }
+
 ```
 
 ## Observation et Scalabilité
