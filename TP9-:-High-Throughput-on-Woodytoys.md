@@ -79,7 +79,7 @@ time wget -r http://localhost:80/
 
 **Observation :**
 
-![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/27c0de68-876e-4965-b40f-6105e9328f44)
+![image](https://github.com/ThierryLaloux/Admin2/assets/67079434/27c0de68-876e-4965-b40f-6105e9328f44)  
 
 ### b) Augmentation des réplicas
 
@@ -191,7 +191,10 @@ Un CDN (Content Delivery Network) est un réseau de serveurs répartis géograph
 
 Nous avons créé un compte sur Gcore et suivi les étapes pour configurer un CDN. Nous avons ensuite adapté notre code HTML pour utiliser les URLs du CDN.  
 
-![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/600092cf-f9a2-4bd4-b670-bcaaf98d4811)
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/600092cf-f9a2-4bd4-b670-bcaaf98d4811)   
+
+![image](https://github.com/ThierryLaloux/Admin2/assets/104717728/fe818b76-fc9d-478c-aac6-37844ed6a310)
+
 
 ### Évaluation de l'impact du CDN
 
