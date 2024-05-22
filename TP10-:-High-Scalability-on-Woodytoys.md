@@ -57,6 +57,80 @@ COPY . .
 CMD ["python", "auth_service.py"]
 ```
 
+nouveau docker-compose.yml 
+
+```
+version: '3.9'
+
+services:
+  auth-service:
+    build:
+      context: ./auth-service
+    ports:
+      - "8082:8082"
+
+  product-service:
+    build:
+      context: ./product-service
+    ports:
+      - "8083:8083"
+
+  order-service:
+    build:
+      context: ./order-service
+    ports:
+      - "8084:8084"
+
+  db:
+    build: ./database
+    cap_add:
+      - SYS_NICE
+    restart: always
+    environment:
+      - MYSQL_DATABASE=woody
+      - MYSQL_ROOT_PASSWORD=pass
+    ports:
+      - '3306:3306'
+
+  api:
+    build: ./api
+    restart: always
+    links:
+      - "db"
+
+  front:
+    build: ./front
+
+  reverse:
+    build: ./reverse-proxy
+    ports:
+      - "80:8080"
+    depends_on:
+      - front
+      - api
+
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+    restart: always
+
+  nginx:
+    image: nginx:latest
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - auth-service
+      - product-service
+      - order-service
+      - db
+      - api
+      - front
+      - redis
+
+```
 
 
 ### Exemple de configuration Nginx
