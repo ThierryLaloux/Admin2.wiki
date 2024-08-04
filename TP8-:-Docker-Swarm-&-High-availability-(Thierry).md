@@ -36,5 +36,24 @@ COPY ./index.html /usr/share/nginx/html/
 ### 1.1.b. Construire l'image
 On va utiliser la commande :
 ```bash
-docker build 
+docker build -t thivps/web:1.0 .
+```
+Le point à la fin indique que le Dockerfile se trouve dans le répertoire actuel. J'étais déjà connectés à mon compte DockerHub.
+
+Docker a téléchargé et installé les dépendances nécessaires, puis a exécuté chaque instruction dans notre Dockerfile pour construire l'image.
+
+#### Verification : 
+```bash
+docker images
+```
+
+## 1.2 Publication de l'image sur DockerHub
+Pour publier l'image créer précédemment, on va utiliser la commande : 
+```bash
+docker push thivps/web:1.0
+```
+
+#### Observation : Pour vérifier si l'opération a fonctionné, vous pouvez le vérifier sur un autre VPS en utilisant la commande suivante :
+```bash
+docker run -p 8080:80 thivps/web:1.0
 ```
